@@ -135,20 +135,23 @@ export default function Product() {
       <p className="eyebrow">Jewellery</p>
       <h1 style={{ fontSize: 'var(--size-xl)' }}>{product.title}</h1>
 
-      {product.commission ? (
+      {/* {product.commission ? (
         <p className="product-page-badge product-page-commission">Available by request</p>
       ) : (
         product.sold && <p className="product-page-badge product-page-sold">Sold</p>
-      )}
+      )} */}
+
+      {product.sold && <p className="product-page-badge product-page-sold">Sold</p>}
+
 
       <div className="product-card-meta">
         {product.stone.map((tag) => <span key={tag}>{tag}</span>)}
         {product.metal.map((tag) => <span key={tag}>{tag}</span>)}
       </div>
 
-       {/* {!product.sold && !product.archived && product.price && (
+       {!product.sold && !product.archived && product.price && (
         <p className="product-page-price">${product.price}</p>
-      )} */}
+      )}
 
       <AddToCartButton product={product} />
 

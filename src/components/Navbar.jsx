@@ -18,13 +18,13 @@ export default function Navbar() {
           {l.label}
         </NavLink>
       ))}
-      {/* <NavLink
+      <NavLink
         to="/cart"
         className={({ isActive }) => 'site-nav-link site-nav-cart' + (isActive ? ' is-active' : '')}
         aria-label={count > 0 ? `Cart, ${count} item${count === 1 ? '' : 's'}` : 'Cart, empty'}
       >
         Cart{count > 0 && <span className="site-nav-cart-count" aria-hidden="true">{count}</span>}
-      </NavLink> */}
+      </NavLink>
       <a
         href="https://www.instagram.com/edweatherheadjewellery/"
         target="_blank"

@@ -9,9 +9,9 @@ export default function AddToCartButton({ product }) {
 
   // Not everything in the catalogue is purchasable — say so clearly rather
   // than just hiding the button, so it's obvious this isn't a bug.
-  if (product.commission) {
-    return <p className="cart-status cart-status-info">Available by request — get in touch to commission this piece.</p>;
-  }
+  // if (product.commission) {
+  //   return <p className="cart-status cart-status-info">Available by request — get in touch to commission this piece.</p>;
+  // }
   if (product.sold) {
     return <p className="cart-status cart-status-info">This piece has been sold.</p>;
   }
