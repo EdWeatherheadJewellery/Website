@@ -14,7 +14,7 @@
 // No codes are live until you add them. Example:
 //   SUMMERSALE20: { percentOff: 20, expires: '2026-12-31' },
 export const COUPONS = {
-  FAMILY25: { percentOff: 25, expires: '1/1/2027' },
+  FAMILY25: { percentOff: 25, expires: '2030-01-01' },
 };
 
 const CODE_PATTERN = /^[A-Za-z0-9_-]{1,40}$/;
@@ -37,8 +37,16 @@ export function evaluateCoupon(rawCode, subtotalCents, now = new Date()) {
   if (coupon.expires) {
     // Valid through the end of the stated day in Melbourne (+11:00 is the
     // furthest the offset ever goes, so this errs on the generous side).
-    const endOfDay = new Date(`${coupon.expires}T23:59:59+11:00`);
-    if (Number.isNaN(endOfDay.getTime()) || now > endOfDay) {
+    const endOfDay = /^\d{4}-\d{2}-\d{2}$/.test(String(coupon.expires))
+      ? new Date(`${coupon.expires}T23:59:59+11:00`)
+      : new Date(NaN);
+    if (Number.isNaN(endOfDay.getTime())) {
+      // A mistake in this file, not the customer's: say so in the function logs
+      // and show customers the same message as for any other unusable code.
+      console.error(`Coupon ${code} has an unreadable "expires" value (${JSON.stringify(coupon.expires)}); use 'YYYY-MM-DD'. The code is being refused until it is fixed.`);
+      return { ok: false, error: 'That discount code isn\u2019t valid.' };
+    }
+    if (now > endOfDay) {
       return { ok: false, error: 'That discount code has expired.' };
     }
   }
