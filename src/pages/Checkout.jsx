@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useCart } from '../context/CartContext';
+import { useProducts } from '../context/ProductsContext';
 import { formatAUD } from '../utils/currency';
 import { getCartSessionId } from '../utils/cartSession';
 import { functionUrl } from '../utils/functionsBase';
@@ -26,9 +27,75 @@ const emptyBilling = {
   name: '', address1: '', address2: '', suburb: '', state: '', postcode: '', country: 'Australia',
 };
 
+const COUPON_KEY = 'eww-coupon';
+
+// Facebook/Instagram checkout links look like
+//   /checkout?products=12345%3A3%2C23456%3A1&coupon=SUMMERSALE20
+// (URLSearchParams has already un-escaped %3A and %2C by the time we see it.)
+// The IDs are the ones in the Meta catalogue, which are this site's refnumbers.
+// Every piece here is one-of-a-kind, so a quantity above 1 is noted and treated as 1.
+function parseProductsParam(raw) {
+  const entries = [];
+  let skipped = 0;
+  for (const part of (raw || '').split(',')) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    const [id, qty = '1'] = trimmed.split(':');
+    const quantity = Number.parseInt(qty, 10);
+    if (!id.trim() || !Number.isInteger(quantity) || quantity < 1) {
+      skipped += 1;
+      continue;
+    }
+    entries.push({ id: id.trim(), quantity });
+  }
+  return { entries, skipped };
+}
+
+function findProduct(products, id) {
+  const exact = products.find((p) => String(p.refnumber) === id);
+  if (exact) return exact;
+  // Tolerate catalogue IDs that lost their leading zeros ("8" vs "008").
+  return /^\d+$/.test(id)
+    ? products.find((p) => /^\d+$/.test(String(p.refnumber)) && Number(p.refnumber) === Number(id))
+    : undefined;
+}
+
+function loadSavedCoupon() {
+  try {
+    return window.sessionStorage.getItem(COUPON_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+function saveCoupon(code) {
+  try {
+    if (code) window.sessionStorage.setItem(COUPON_KEY, code);
+    else window.sessionStorage.removeItem(COUPON_KEY);
+  } catch {
+    // Storage unavailable — the code just won't survive a refresh.
+  }
+}
+
 export default function Checkout() {
-  const { items, subtotal, clearCart, loading, unavailable } = useCart();
+  const { items, subtotal, clearCart, replaceItems, loading, unavailable } = useCart();
+  const { products } = useProducts();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // --- Arriving from a Facebook/Instagram checkout link -------------------
+  // `fromLink` holds what the link asked for until it has been applied.
+  const [linkNotices, setLinkNotices] = useState([]);
+  const [linkFailed, setLinkFailed] = useState(false);
+  const linkHandled = useRef(false);
+  const hasLink = searchParams.has('products');
+
+  // --- Discount code -------------------------------------------------------
+  const [couponInput, setCouponInput] = useState('');
+  const [coupon, setCoupon] = useState(null); // { code, discountCents } once validated
+  const [couponError, setCouponError] = useState(null);
+  const [couponChecking, setCouponChecking] = useState(false);
+  const [pendingCode, setPendingCode] = useState(loadSavedCoupon); // code waiting to be (re)validated
 
   const [method, setMethod] = useState('card');
   const [customer, setCustomer] = useState(emptyCustomer);
@@ -37,6 +104,108 @@ export default function Checkout() {
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
+
+  // Apply a Facebook link once the catalogue is ready: validate every product
+  // against the live database, fill the cart with the ones that can be bought,
+  // and tell the customer about any that can't. The link's query string is then
+  // cleared, so a refresh (or editing the cart) doesn't re-apply it.
+  useEffect(() => {
+    if (!hasLink || linkHandled.current || loading || unavailable) return;
+    linkHandled.current = true;
+
+    const { entries, skipped } = parseProductsParam(searchParams.get('products'));
+    const notices = [];
+    const valid = [];
+    if (skipped > 0) notices.push('Part of the link wasn\u2019t understood and was ignored.');
+
+    for (const { id, quantity } of entries) {
+      const product = findProduct(products, id);
+      if (!product) {
+        notices.push(`We couldn\u2019t find item ${id}.`);
+      } else if (product.sold || product.archived) {
+        notices.push(`${product.title} is no longer available.`);
+      } else if (!product.price) {
+        notices.push(`${product.title} isn\u2019t available for direct purchase \u2014 please get in touch via the contact page.`);
+      } else {
+        valid.push(product.refnumber);
+        if (quantity > 1) {
+          notices.push(`${product.title} is a one-of-a-kind piece, so we\u2019ve added just one.`);
+        }
+      }
+    }
+
+    if (valid.length > 0) {
+      replaceItems(valid);
+    } else {
+      setLinkFailed(true);
+    }
+    setLinkNotices(notices);
+
+    const code = searchParams.get('coupon');
+    if (code && valid.length > 0) {
+      saveCoupon(code.trim());
+      setPendingCode(code.trim());
+    }
+
+    const next = new URLSearchParams(searchParams);
+    next.delete('products');
+    next.delete('coupon');
+    setSearchParams(next, { replace: true });
+  }, [hasLink, loading, unavailable, products, searchParams, setSearchParams, replaceItems]);
+
+  // Validate (and re-validate whenever the subtotal changes) the pending code.
+  // This is a preview only; the real discount is recalculated on the server
+  // when the order is created.
+  useEffect(() => {
+    if (!pendingCode || loading || unavailable || items.length === 0) return undefined;
+    let cancelled = false;
+    setCouponChecking(true);
+    fetch(functionUrl('validate-coupon'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: pendingCode, subtotalCents: Math.round(subtotal * 100) }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (cancelled) return;
+        if (data.valid) {
+          setCoupon({ code: data.code, discountCents: data.discountCents });
+          setCouponError(null);
+        } else {
+          setCoupon(null);
+          setCouponError(data.error || 'That discount code isn\u2019t valid.');
+          saveCoupon('');
+        }
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setCoupon(null);
+        setCouponError('We couldn\u2019t check that discount code just now. Please try again.');
+      })
+      .finally(() => {
+        if (!cancelled) setCouponChecking(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [pendingCode, subtotal, items.length, loading, unavailable]);
+
+  function applyCouponInput(e) {
+    e.preventDefault();
+    const code = couponInput.trim();
+    if (!code) return;
+    setCouponError(null);
+    saveCoupon(code);
+    setPendingCode(code);
+    setCouponInput('');
+  }
+
+  function removeCoupon() {
+    saveCoupon('');
+    setPendingCode('');
+    setCoupon(null);
+    setCouponError(null);
+  }
 
   // Wait for the catalogue before deciding the cart is empty — otherwise
   // refreshing this page would bounce you to the cart while products load.
@@ -50,12 +219,35 @@ export default function Checkout() {
     );
   }
 
+  // The link is applied in an effect, so give it a moment before treating the
+  // cart as empty.
+  if (hasLink && !linkHandled.current) {
+    return (
+      <section className="container checkout-page" style={{ position: 'relative', zIndex: 1, padding: 'var(--space-5) var(--space-3)' }}>
+        <p role="status">Loading&hellip;</p>
+      </section>
+    );
+  }
+
   if (items.length === 0) {
+    if (linkFailed) {
+      return (
+        <section className="container checkout-page" style={{ position: 'relative', zIndex: 1, padding: 'var(--space-5) var(--space-3)' }}>
+          <h1 style={{ fontSize: 'var(--size-xl)' }}>Checkout</h1>
+          <div role="alert">
+            <p>Sorry, none of the items in that link are available to buy.</p>
+            {linkNotices.map((n) => <p key={n} className="checkout-summary-note">{n}</p>)}
+          </div>
+          <Link to="/shop" className="product-page-back">← Browse jewellery</Link>
+        </section>
+      );
+    }
     return <Navigate to="/cart" replace />;
   }
 
-  const shipping = calculateShipping(subtotal);
-  const total = subtotal + shipping;
+  const discount = coupon ? coupon.discountCents / 100 : 0;
+  const shipping = calculateShipping(subtotal - discount);
+  const total = subtotal - discount + shipping;
 
   function updateField(field, value) {
     setCustomer((c) => ({ ...c, [field]: value }));
@@ -95,6 +287,7 @@ export default function Checkout() {
         body: JSON.stringify({
           items: items.map(({ product }) => ({ refnumber: product.refnumber, quantity: 1 })),
           cartSessionId: getCartSessionId(),
+          coupon: coupon?.code,
         }),
       });
       const data = await res.json();
@@ -121,12 +314,14 @@ export default function Checkout() {
           customer,
           billing: billingSameAsShipping ? null : billing,
           cartSessionId: getCartSessionId(),
+          coupon: coupon?.code,
         }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Could not place order.');
 
       clearCart();
+      saveCoupon('');
       navigate('/order-success', { state: { method: 'payid', order: data } });
     } catch (err) {
       setSubmitError(err.message);
@@ -143,6 +338,12 @@ export default function Checkout() {
       <p className="eyebrow">Checkout</p>
       <Link to="/shop" className="product-page-back">← Back to jewellery</Link>
       <h1 style={{ fontSize: 'var(--size-xl)' }}>Checkout</h1>
+
+      {linkNotices.length > 0 && (
+        <div className="checkout-link-notices" role="status">
+          {linkNotices.map((n) => <p key={n}>{n}</p>)}
+        </div>
+      )}
 
       <div className="checkout-layout">
         <div className="checkout-main">
@@ -268,6 +469,12 @@ export default function Checkout() {
             <span>Subtotal</span>
             <span>{formatAUD(subtotal)}</span>
           </div>
+          {coupon && (
+            <div className="checkout-summary-row">
+              <span>Discount ({coupon.code})</span>
+              <span>&minus;{formatAUD(discount)}</span>
+            </div>
+          )}
           <div className="checkout-summary-row">
             <span>Shipping</span>
             <span>{shipping === 0 ? 'Free' : formatAUD(shipping)}</span>
@@ -278,6 +485,33 @@ export default function Checkout() {
           <div className="checkout-summary-row checkout-summary-total">
             <span>Total</span>
             <span>{formatAUD(total)}</span>
+          </div>
+
+          <div className="checkout-coupon">
+            {coupon ? (
+              <p className="checkout-summary-note">
+                Code <strong>{coupon.code}</strong> applied.{' '}
+                <button type="button" className="checkout-coupon-remove" onClick={removeCoupon}>Remove</button>
+              </p>
+            ) : (
+              <form onSubmit={applyCouponInput} className="checkout-coupon-form">
+                <label htmlFor="checkout-coupon-input" className="checkout-summary-note">Discount code</label>
+                <div className="checkout-coupon-row">
+                  <input
+                    id="checkout-coupon-input"
+                    type="text"
+                    value={couponInput}
+                    onChange={(e) => setCouponInput(e.target.value)}
+                    autoComplete="off"
+                    autoCapitalize="characters"
+                  />
+                  <button type="submit" disabled={couponChecking || !couponInput.trim()}>
+                    {couponChecking ? 'Checking\u2026' : 'Apply'}
+                  </button>
+                </div>
+              </form>
+            )}
+            {couponError && <p className="form-field-error" role="alert">{couponError}</p>}
           </div>
 
           {method === 'payid' && (

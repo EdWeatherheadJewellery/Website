@@ -239,3 +239,49 @@
     grid-template-columns: 1fr;
   }
 }
+
+.checkout-link-notices {
+  margin: var(--space-2) 0;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: var(--size-sm);
+}
+
+.checkout-link-notices p {
+  margin: 0.2rem 0;
+}
+
+.checkout-coupon {
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--color-border);
+}
+
+.checkout-coupon-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.checkout-coupon-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem;
+  font: inherit;
+  text-transform: uppercase;
+}
+
+.checkout-coupon-row button,
+.checkout-coupon-remove {
+  font: inherit;
+  cursor: pointer;
+}
+
+.checkout-coupon-remove {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  color: inherit;
+}

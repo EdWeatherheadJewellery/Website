@@ -27,6 +27,7 @@ import Stripe from 'stripe';
 import { SHIPPING_COUNTRIES, calculateShipping } from '../../src/data/shipping.js';
 import { callApi, describeReservationFailure, releaseOrder, resolveHolderId } from './lib/api.js';
 import { corsHeadersFor, siteUrl } from './lib/cors.js';
+import { evaluateCoupon } from './lib/coupons.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -47,7 +48,7 @@ export const handler = async (event) => {
     return reply(400, { error: 'Invalid request body.' });
   }
 
-  const { items, cartSessionId } = data;
+  const { items, cartSessionId, coupon: couponCode } = data;
 
   if (!Array.isArray(items) || items.length === 0) {
     return reply(400, { error: 'No items in cart.' });
@@ -80,7 +81,22 @@ export const handler = async (event) => {
   // Shipping is calculated from the real (database-priced) subtotal, not
   // anything sent by the browser. Everything below is in whole cents.
   const subtotalCents = order.subtotal_cents;
-  const shippingCents = Math.round(calculateShipping(subtotalCents / 100) * 100);
+
+  // An optional discount code, worked out here from the database-priced
+  // subtotal. An invalid code stops the checkout (and frees the holds) rather
+  // than silently charging full price.
+  let discountCents = 0;
+  let appliedCode = null;
+  if (couponCode) {
+    const coupon = evaluateCoupon(couponCode, subtotalCents);
+    if (!coupon.ok) {
+      await releaseOrder(order.id);
+      return reply(400, { error: coupon.error });
+    }
+    discountCents = coupon.discountCents;
+    appliedCode = coupon.code;
+  }
+  const shippingCents = Math.round(calculateShipping((subtotalCents - discountCents) / 100) * 100);
 
   // 2. This customer's earlier, abandoned Stripe session(s) must not stay payable.
   //    (If one was somehow already paid, Stripe refuses and we carry on — the
@@ -90,8 +106,20 @@ export const handler = async (event) => {
   // 3. Create the Stripe session.
   let session;
   try {
+    // A one-off Stripe coupon carrying exactly the discount worked out above.
+    const stripeCoupon = discountCents > 0
+      ? await stripe.coupons.create({
+          amount_off: discountCents,
+          currency: 'aud',
+          duration: 'once',
+          max_redemptions: 1,
+          name: appliedCode,
+        })
+      : null;
+
     session = await stripe.checkout.sessions.create({
       mode: 'payment',
+      ...(stripeCoupon ? { discounts: [{ coupon: stripeCoupon.id }] } : {}),
       line_items: lines.map((line) => ({
         quantity: 1,
         price_data: {
@@ -103,7 +131,11 @@ export const handler = async (event) => {
       success_url: `${siteUrl()}/order-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl()}/cart`,
       client_reference_id: order.reference,
-      metadata: { order_id: String(order.id), reference: order.reference }, // read back by stripe-webhook.js
+      metadata: {
+        order_id: String(order.id),
+        reference: order.reference,
+        ...(appliedCode ? { coupon: appliedCode } : {}),
+      }, // read back by stripe-webhook.js
       shipping_address_collection: { allowed_countries: SHIPPING_COUNTRIES },
       shipping_options: [
         {
@@ -128,7 +160,9 @@ export const handler = async (event) => {
     const attached = await callApi('attach.php', {
       order_id: order.id,
       shipping_cents: shippingCents,
-      total_cents: subtotalCents + shippingCents,
+      total_cents: subtotalCents - discountCents + shippingCents,
+      discount_cents: discountCents,
+      coupon_code: appliedCode,
       stripe_session_id: session.id,
     });
     if (attached.status !== 200 || !attached.data?.ok) {

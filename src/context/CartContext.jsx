@@ -31,6 +31,10 @@ function reducer(state, action) {
         : [...state, { refnumber: action.refnumber, quantity: 1 }];
     case 'remove':
       return state.filter((i) => i.refnumber !== action.refnumber);
+    case 'replace':
+      // Used by links from Facebook/Instagram, whose cart is the one the
+      // customer just built there. De-duplicated: every piece is one-of-a-kind.
+      return [...new Set(action.refnumbers)].map((refnumber) => ({ refnumber, quantity: 1 }));
     case 'clear':
       return [];
     default:
@@ -86,6 +90,7 @@ export function CartProvider({ children }) {
       isInCart: (refnumber) => items.some((i) => i.refnumber === refnumber),
       addItem: (refnumber) => dispatch({ type: 'add', refnumber }),
       removeItem: (refnumber) => dispatch({ type: 'remove', refnumber }),
+      replaceItems: (refnumbers) => dispatch({ type: 'replace', refnumbers }),
       clearCart: () => dispatch({ type: 'clear' }),
     }),
     [detailedItems, subtotal, items, catalogueStatus]

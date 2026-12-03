@@ -33,6 +33,7 @@ import { calculateShipping } from '../../src/data/shipping.js';
 import { callApi, describeReservationFailure, releaseOrder, resolveHolderId } from './lib/api.js';
 import { sendOwnerEmail } from './lib/email.js';
 import { corsHeadersFor } from './lib/cors.js';
+import { evaluateCoupon } from './lib/coupons.js';
 
 export const handler = async (event) => {
   const corsHeaders = corsHeadersFor(event);
@@ -51,7 +52,7 @@ export const handler = async (event) => {
     return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: 'Invalid request body.' }) };
   }
 
-  const { items, customer, billing, cartSessionId } = data;
+  const { items, customer, billing, cartSessionId, coupon: couponCode } = data;
 
   if (!Array.isArray(items) || items.length === 0) {
     return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: 'No items in cart.' }) };
@@ -116,16 +117,35 @@ export const handler = async (event) => {
   const orderLines = lines.map((l) => ({ title: l.title, refnumber: l.refnumber, price: l.unit_price_cents / 100 }));
 
   const subtotalCents = order.subtotal_cents;
-  const shippingCents = Math.round(calculateShipping(subtotalCents / 100) * 100);
+
+  // Optional discount code, worked out here from the database-priced subtotal.
+  // An invalid code stops the order (and frees the pieces) rather than
+  // quietly asking for full price.
+  let discountCents = 0;
+  let appliedCode = null;
+  if (couponCode) {
+    const coupon = evaluateCoupon(couponCode, subtotalCents);
+    if (!coupon.ok) {
+      await releaseOrder(order.id);
+      return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: coupon.error }) };
+    }
+    discountCents = coupon.discountCents;
+    appliedCode = coupon.code;
+  }
+
+  const shippingCents = Math.round(calculateShipping((subtotalCents - discountCents) / 100) * 100);
   const subtotal = subtotalCents / 100;
+  const discount = discountCents / 100;
   const shipping = shippingCents / 100;
-  const total = (subtotalCents + shippingCents) / 100;
+  const total = (subtotalCents - discountCents + shippingCents) / 100;
 
   try {
     const attached = await callApi('attach.php', {
       order_id: order.id,
       shipping_cents: shippingCents,
-      total_cents: subtotalCents + shippingCents,
+      total_cents: subtotalCents - discountCents + shippingCents,
+      discount_cents: discountCents,
+      coupon_code: appliedCode,
     });
     if (attached.status !== 200 || !attached.data?.ok) {
       throw new Error(`attach.php returned ${attached.status}`);
@@ -164,7 +184,8 @@ Items:
 ${itemLines}
 
 Subtotal: $${subtotal.toFixed(2)} AUD
-Shipping: $${shipping.toFixed(2)} AUD
+${appliedCode ? `Discount (${appliedCode}): -$${discount.toFixed(2)} AUD
+` : ''}Shipping: $${shipping.toFixed(2)} AUD
 Total due: $${total.toFixed(2)} AUD
 
 Customer:
@@ -220,6 +241,7 @@ The piece(s) already show as sold on the website. If the customer never pays, us
       body: JSON.stringify({
         reference,
         subtotal,
+        discount,
         shipping,
         total,
         items: orderLines,
