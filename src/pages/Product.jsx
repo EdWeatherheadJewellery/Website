@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useProducts } from '../context/ProductsContext';
@@ -91,6 +91,14 @@ function NotFoundProduct() {
 export default function Product() {
   const { name } = useParams();
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef(null);
+
+  // Start at the first photo whenever we navigate to a different product.
+  useEffect(() => {
+    setActiveIndex(0);
+    setLightboxIndex(null);
+  }, [name]);
 
   const { products, status, reload } = useProducts();
 
@@ -112,6 +120,24 @@ export default function Product() {
     { length: product.pics },
     (_, i) => `/gallery/${product.name}_${leadingZero(i + 1)}.jpg`
   );
+
+  const goTo = (i) => setActiveIndex((i + photos.length) % photos.length);
+
+  function onCarouselKey(e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(activeIndex + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(activeIndex - 1); }
+  }
+
+  function onTouchStart(e) {
+    touchStartX.current = e.touches[0].clientX;
+  }
+
+  function onTouchEnd(e) {
+    if (touchStartX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(dx) > 40) goTo(activeIndex + (dx < 0 ? 1 : -1));
+  }
 
   const metaDescription = (product.descr || `${product.title} — handmade jewellery.`)
     .replace(/\s+/g, ' ')
@@ -155,28 +181,95 @@ export default function Product() {
 
       <AddToCartButton product={product} />
 
-      {product.descr && <p className="product-page-descr">{product.descr}</p>}
-
-      <div className="product-page-gallery">
-        {photos.map((src, i) => (
-          <button
-            key={src}
-            type="button"
-            className="product-page-img-btn"
-            onClick={() => { setLightboxIndex(i); scrollToMainIfHeaderVisible(); }}
-            aria-label={`View photo ${i + 1} of ${product.title} full size`}
+      <div
+        className="product-carousel"
+        role="group"
+        aria-roledescription="carousel"
+        aria-label={`${product.title} photos`}
+        tabIndex={0}
+        onKeyDown={onCarouselKey}
+      >
+        <div
+          className="product-carousel-stage"
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+        >
+          <div
+            className="product-carousel-track"
+            style={{ transform: `translateX(-${activeIndex * 100}%)` }}
           >
-            <img src={src} alt={`${product.title} — photo ${i + 1}`} className="product-page-img" loading="lazy" />
-          </button>
-        ))}
+            {photos.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                className="product-carousel-slide"
+                onClick={() => { setLightboxIndex(i); scrollToMainIfHeaderVisible(); }}
+                aria-label={`View photo ${i + 1} of ${product.title} full size`}
+                aria-hidden={i !== activeIndex}
+                tabIndex={i === activeIndex ? 0 : -1}
+              >
+                <img
+                  src={src}
+                  alt={`${product.title} — photo ${i + 1}`}
+                  className="product-carousel-img"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  draggable={false}
+                />
+              </button>
+            ))}
+          </div>
+
+          {photos.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="product-carousel-nav product-carousel-prev"
+                onClick={() => goTo(activeIndex - 1)}
+                aria-label="Previous photo"
+              >
+                &#8249;
+              </button>
+              <button
+                type="button"
+                className="product-carousel-nav product-carousel-next"
+                onClick={() => goTo(activeIndex + 1)}
+                aria-label="Next photo"
+              >
+                &#8250;
+              </button>
+              <span className="product-carousel-count" aria-live="polite">
+                {activeIndex + 1} / {photos.length}
+              </span>
+            </>
+          )}
+        </div>
+
+        {photos.length > 1 && (
+          <div className="product-carousel-thumbs">
+            {photos.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                className={`product-carousel-thumb${i === activeIndex ? ' is-active' : ''}`}
+                onClick={() => setActiveIndex(i)}
+                aria-label={`Show photo ${i + 1} of ${photos.length}`}
+                aria-current={i === activeIndex}
+              >
+                <img src={src} alt="" loading="lazy" draggable={false} />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
+
+      {product.descr && <p className="product-page-descr">{product.descr}</p>}
 
       {lightboxIndex !== null && (
         <Lightbox
           photos={photos}
           index={lightboxIndex}
           onClose={() => setLightboxIndex(null)}
-          onChange={setLightboxIndex}
+          onChange={(i) => { setLightboxIndex(i); setActiveIndex(i); }}
         />
       )}
     </section>
