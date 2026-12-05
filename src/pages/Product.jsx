@@ -44,7 +44,7 @@ function Lightbox({ photos, index, onClose, onChange }) {
     <div className="lightbox-backdrop" onClick={onClose}>
       <button className="lightbox-close" onClick={onClose} aria-label="Close">&times;</button>
 
-      {photos.length > 1 && (
+      {slides.length > 1 && (
         <button
           className="lightbox-nav lightbox-prev"
           aria-label="Previous photo"
@@ -61,7 +61,7 @@ function Lightbox({ photos, index, onClose, onChange }) {
         onClick={(e) => e.stopPropagation()}
       />
 
-      {photos.length > 1 && (
+      {slides.length > 1 && (
         <button
           className="lightbox-nav lightbox-next"
           aria-label="Next photo"
@@ -93,12 +93,19 @@ export default function Product() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const touchStartX = useRef(null);
+  const videoRef = useRef(null);
 
   // Start at the first photo whenever we navigate to a different product.
   useEffect(() => {
     setActiveIndex(0);
     setLightboxIndex(null);
   }, [name]);
+
+  // Pause the video whenever the carousel moves off its slide.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (v && activeIndex !== Number(v.dataset.slide)) v.pause();
+  }, [activeIndex]);
 
   const { products, status, reload } = useProducts();
 
@@ -121,15 +128,24 @@ export default function Product() {
     (_, i) => `/gallery/${product.name}_${leadingZero(i + 1)}.jpg`
   );
 
-  const goTo = (i) => setActiveIndex((i + photos.length) % photos.length);
+  // The optional video lives at /gallery/<name>.mp4 and is the carousel's last slide.
+  const videoSrc = product.video ? `/gallery/${product.name}.mp4` : null;
+  const slides = [
+    ...photos.map((src) => ({ type: 'photo', src })),
+    ...(videoSrc ? [{ type: 'video', src: videoSrc }] : []),
+  ];
+
+  const goTo = (i) => setActiveIndex((i + slides.length) % slides.length);
 
   function onCarouselKey(e) {
+    if (e.target.tagName === 'VIDEO') return; // arrow keys scrub the video
     if (e.key === 'ArrowRight') { e.preventDefault(); goTo(activeIndex + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(activeIndex - 1); }
   }
 
   function onTouchStart(e) {
-    touchStartX.current = e.touches[0].clientX;
+    // Dragging on the video is for its scrubber, not for swiping slides.
+    touchStartX.current = e.target.closest('video') ? null : e.touches[0].clientX;
   }
 
   function onTouchEnd(e) {
@@ -198,28 +214,48 @@ export default function Product() {
             className="product-carousel-track"
             style={{ transform: `translateX(-${activeIndex * 100}%)` }}
           >
-            {photos.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                className="product-carousel-slide"
-                onClick={() => { setLightboxIndex(i); scrollToMainIfHeaderVisible(); }}
-                aria-label={`View photo ${i + 1} of ${product.title} full size`}
-                aria-hidden={i !== activeIndex}
-                tabIndex={i === activeIndex ? 0 : -1}
-              >
-                <img
-                  src={src}
-                  alt={`${product.title} — photo ${i + 1}`}
-                  className="product-carousel-img"
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  draggable={false}
-                />
-              </button>
+            {slides.map((slide, i) => (
+              slide.type === 'video' ? (
+                <div
+                  key={slide.src}
+                  className={`product-carousel-slide product-carousel-video-slide${i === activeIndex ? ' is-active' : ''}`}
+                  aria-hidden={i !== activeIndex}
+                >
+                  <video
+                    ref={videoRef}
+                    data-slide={i}
+                    className="product-carousel-video"
+                    src={slide.src}
+                    poster={photos[0]}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={`Video of ${product.title}`}
+                  />
+                </div>
+              ) : (
+                <button
+                  key={slide.src}
+                  type="button"
+                  className="product-carousel-slide"
+                  onClick={() => { setLightboxIndex(i); scrollToMainIfHeaderVisible(); }}
+                  aria-label={`View photo ${i + 1} of ${product.title} full size`}
+                  aria-hidden={i !== activeIndex}
+                  tabIndex={i === activeIndex ? 0 : -1}
+                >
+                  <img
+                    src={slide.src}
+                    alt={`${product.title} — photo ${i + 1}`}
+                    className="product-carousel-img"
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    draggable={false}
+                  />
+                </button>
+              )
             ))}
           </div>
 
-          {photos.length > 1 && (
+          {slides.length > 1 && (
             <>
               <button
                 type="button"
@@ -238,24 +274,25 @@ export default function Product() {
                 &#8250;
               </button>
               <span className="product-carousel-count" aria-live="polite">
-                {activeIndex + 1} / {photos.length}
+                {activeIndex + 1} / {slides.length}
               </span>
             </>
           )}
         </div>
 
-        {photos.length > 1 && (
+        {slides.length > 1 && (
           <div className="product-carousel-thumbs">
-            {photos.map((src, i) => (
+            {slides.map((slide, i) => (
               <button
-                key={src}
+                key={slide.src}
                 type="button"
-                className={`product-carousel-thumb${i === activeIndex ? ' is-active' : ''}`}
+                className={`product-carousel-thumb${i === activeIndex ? ' is-active' : ''}${slide.type === 'video' ? ' is-video' : ''}`}
                 onClick={() => setActiveIndex(i)}
-                aria-label={`Show photo ${i + 1} of ${photos.length}`}
+                aria-label={slide.type === 'video' ? 'Show video' : `Show photo ${i + 1} of ${photos.length}`}
                 aria-current={i === activeIndex}
               >
-                <img src={src} alt="" loading="lazy" draggable={false} />
+                <img src={slide.type === 'video' ? photos[0] : slide.src} alt="" loading="lazy" draggable={false} />
+                {slide.type === 'video' && <span className="product-carousel-play" aria-hidden="true">&#9654;</span>}
               </button>
             ))}
           </div>

@@ -173,6 +173,46 @@
   border-color: var(--color-navy-light);
 }
 
+/* Optional video slide (last slide in the carousel) */
+
+.product-carousel-video-slide {
+  aspect-ratio: 3 / 4;
+  background: #14110f;
+  cursor: default;
+  /* Hidden slides leave the tab order, but only after the slide-out finishes. */
+  visibility: hidden;
+  transition: visibility 0s 0.3s;
+}
+
+.product-carousel-video-slide.is-active {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.product-carousel-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-carousel-thumb {
+  position: relative;
+}
+
+.product-carousel-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 17, 15, 0.45);
+  border-radius: calc(var(--radius) - 2px);
+  color: var(--color-cards);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+
 /* Wide screens: thumbnails sit beside the stage as a vertical column */
 @media (min-width: 721px) {
   .product-carousel {
