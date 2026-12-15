@@ -2,19 +2,46 @@
   /* Color — grounded in the stones and metals in the product line
      (labradorite chatoyancy, oxidized copper, raw silver, warm parchment) */
 
+  /* Dark mode */
+ 
+  --color-border: #333c6b;
+  --color-background: #11141f;
+  --color-cards: #000000;
 
-  --color-navy: #333c6b;
-  --color-navy-light: #69809f;
-  --color-navy-muted: #37414F;
-  --color-sage: #6E8074;
-  --color-sage-light: #7ea48b;
-  /* --color-background: #fdf9f2; */
-  --color-background: #f9f5f2;
-  --color-cards: #FFFFFF;
-  --color-border: #D0C7BC;
+  /* Eyebrow text, form labels, a:hover (except in navbar), underlining under current page on navbar,
+  button::hover (border and text) */
+  --color-sage-light: #69809f;
+  --color-sage-light: #333c6b;
+  --color-sage-light: #37414F;
+
+  /* h1, a, current page in navbar, inactive-tab headings in the gallery, image alt text, <a> text-decoration,
+  price on product-cards */
+  --color-navy-light: #37414F;
+  --color-navy-light: #333c6b;
+
+  /* Insta logo, product-card tags */
+  --color-sage: #7ea48b;
+
+  /* Main-button backgrounds: */
+  --color-navy-muted: #69809f;
+
+  /* navbar <a>, product-card <a>, footer text, current tab heading in the gallery, form tags/inputs */
+  --color-navy: #7ea48b;
+
   --color-red: #7C4038;
 
+/* Light mode */
 
+     /* --color-background: #fdf9f2; */
+     --color-border: #D0C7BC;
+     --color-sage-light: #7ea48b;
+     --color-navy-light: #69809f;
+     --color-sage: #6E8074;
+     --color-navy-muted: #37414F;
+     --color-navy: #333c6b;
+     --color-background: #f9f5f2;
+     --color-cards: #FFFFFF;
+  --color-red: #7C4038;
 
   /* Type */
   /* --font-display: 'Fraunces', 'Iowan Old Style', serif; */

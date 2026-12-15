@@ -13,12 +13,23 @@ const COLORS = [
   // 'hsl(33, 30%, 93%)',
   // 'hsl(141, 40%, 93%)',
 
+// For a white background:
   // 'hsl(300, 80%, 96%)', //magenta
   // 'hsl(60, 80%, 91%)',  //yellow
   // 'hsl(120, 80%, 93%)', //green
   // 'hsl(0, 80%, 97%)',  //red
   // 'hsl(180, 80%, 92%)',  //cyan
   // 'hsl(240, 80%, 97%)', //blue
+// For a black background:
+  // '#FFFFFF44', //white
+  // '#FFFFFF44', //white
+  // '#00000044', //black
+  // 'hsla(300, 100%, 86%, 0.1)', //magenta
+  // 'hsla(60, 100%, 81%, 0.1)',  //yellow
+  // 'hsla(0, 100%, 87%, 0.1)',  //red
+  // // 'hsla(120, 100%, 83%, 0.1)', //green
+  // // 'hsla(180, 100%, 82%, 0.1)',  //cyan
+  // // 'hsla(240, 100%, 87%, 0.1)', //blue
 ];
 
 const SPARKLES_PER_LAYER = 15;
