@@ -36,7 +36,7 @@
 }
 
 .hero-btn-primary {
-  background: var(--color-navy-muted);
+  background: var(--color-hero-btn-primary-bg);
   color: var(--color-cards);
 }
 
@@ -45,13 +45,13 @@
 }
 
 .hero-btn-secondary {
-  border: 1px solid var(--color-navy);
-  color: var(--color-navy);
+  border: 1px solid var(--color-hero-btn-secondary-border);
+  color: var(--color-hero-btn-secondary);
 }
 
 .hero-btn-secondary:hover {
-  color: var(--color-sage-light);
-  border-color: var(--color-sage-light);
+  color: var(--color-hero-btn-secondary-hover);
+  border-color: var(--color-hero-btn-secondary-hover-border);
 }
 
 .hero-media {

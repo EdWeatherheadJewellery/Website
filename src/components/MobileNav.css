@@ -37,7 +37,7 @@
     left: 0;
     width: 100%;
     height: 2px;
-    background: var(--color-navy);
+    background: var(--color-hamburger-icon-bar);
     border-radius: 2px;
     transition: transform 0.15s ease, opacity 0.15s ease, top 0.15s ease;
   }
@@ -84,17 +84,17 @@
   .mobile-nav-link {
     text-decoration: none;
     font-size: var(--size-sm);
-    color: var(--color-navy);
+    color: var(--color-mobile-nav-link);
     padding: 0.4rem 0;
   }
 
   .mobile-nav-link:hover,
   .mobile-nav-link:focus-visible {
-    color: var(--color-navy-light);
+    color: var(--color-mobile-nav-link-hover);
   }
 
   .mobile-nav-link.is-active {
-    color: var(--color-navy-light);
+    color: var(--color-mobile-nav-link-active);
   }
 
   .mobile-nav-cart-count {
@@ -106,7 +106,7 @@
     padding: 0 0.3rem;
     margin-left: 0.35rem;
     border-radius: 999px;
-    background: var(--color-sage);
+    background: var(--color-mobile-nav-cart-count-bg);
     color: var(--color-background);
     font-size: 0.7rem;
     font-weight: 600;

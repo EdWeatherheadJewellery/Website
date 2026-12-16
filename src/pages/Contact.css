@@ -1,0 +1,65 @@
+section.container.contact-section {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-5) var(--space-3);
+  max-width: 60ch;
+}
+
+.contact-title {
+  font-size: var(--size-xl);
+}
+
+.contact-success {
+  color: var(--color-contact-success);
+  font-weight: 600;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.contact-label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: var(--size-sm);
+}
+
+.contact-input {
+  font: inherit;
+  padding: 0.7em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-cards);
+  color: var(--color-contact-input);
+}
+
+.contact-input-file {
+  padding: 0.5em;
+}
+
+.contact-file-name {
+  font-size: var(--size-xs);
+  color: var(--color-contact-file-name);
+}
+
+.contact-error {
+  color: var(--color-contact-error);
+  font-size: var(--size-sm);
+  margin: 0;
+}
+
+.contact-submit {
+  justify-self: start;
+  padding: 0.85em 1.75em;
+  background: var(--color-contact-submit-bg);
+  color: var(--color-cards);
+  border: none;
+  border-radius: var(--radius);
+  font-size: var(--size-sm);
+}
+
+.contact-submit:disabled {
+  opacity: 0.7;
+}

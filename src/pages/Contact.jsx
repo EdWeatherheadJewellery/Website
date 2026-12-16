@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './Contact.css';
 
 // TODO: replace with your deployed function's URL once you've set up the
 // Netlify site (see deployment steps) — it'll look like:
@@ -75,27 +76,27 @@ export default function Contact() {
   }
 
   return (
-    <section className="container" style={{ position: 'relative', zIndex: 1, padding: 'var(--space-5) var(--space-3)', maxWidth: '60ch' }}>
+    <section className="container contact-section">
       <p className="eyebrow">Contact & Requests</p>
-      <h1 style={{ fontSize: 'var(--size-xl)' }}>I'd love to hear from you.</h1>
+      <h1 className="contact-title">I'd love to hear from you.</h1>
       <p>
         Do you have a specific design in mind, or a stone you'd like set? A question about an item in the shop, or about something else? Drop me a line and I'll follow up by email.
       </p>
 
       {sent ? (
-        <p style={{ color: 'var(--color-navy)', fontWeight: 600 }}>
+        <p className="contact-success">
           Thanks — your message is in. I'll be in touch soon.
         </p>
       ) : (
-        <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '1rem', marginTop: '2rem' }}>
-          <label style={labelStyle}>
+        <form onSubmit={handleSubmit} className="contact-form">
+          <label className="contact-label">
             Reason for contact
             <select
               name="reason"
               required
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              style={inputStyle}
+              className="contact-input"
             >
               {REASONS.map((r) => (
                 <option key={r.value} value={r.value} disabled={r.value === ''}>
@@ -105,33 +106,33 @@ export default function Contact() {
             </select>
           </label>
 
-          <label style={labelStyle}>
+          <label className="contact-label">
             Name
-            <input type="text" name="name" required style={inputStyle} />
+            <input type="text" name="name" required className="contact-input" />
           </label>
 
-          <label style={labelStyle}>
+          <label className="contact-label">
             Email
-            <input type="email" name="email" required style={inputStyle} />
+            <input type="email" name="email" required className="contact-input" />
           </label>
 
-          <label style={labelStyle}>
+          <label className="contact-label">
             {isCustom ? "Tell me about the piece you're picturing" : 'Message'}
-            <textarea name="message" rows={5} required style={inputStyle} />
+            <textarea name="message" rows={5} required className="contact-input" />
           </label>
 
           {isCustom && (
-            <label style={labelStyle}>
+            <label className="contact-label">
               Reference photo (optional)
               <input
                 type="file"
                 name="image"
                 accept="image/*"
                 onChange={(e) => setImageFile(e.target.files?.[0] || null)}
-                style={{ ...inputStyle, padding: '0.5em' }}
+                className="contact-input contact-input-file"
               />
               {imageFile && (
-                <span style={{ fontSize: 'var(--size-xs)', color: 'var(--color-navy)' }}>
+                <span className="contact-file-name">
                   Selected: {imageFile.name}
                 </span>
               )}
@@ -139,10 +140,10 @@ export default function Contact() {
           )}
 
           {error && (
-            <p style={{ color: 'var(--color-red)', fontSize: 'var(--size-sm)', margin: 0 }}>{error}</p>
+            <p className="contact-error">{error}</p>
           )}
 
-          <button type="submit" disabled={submitting} style={{ ...submitStyle, opacity: submitting ? 0.7 : 1 }}>
+          <button type="submit" disabled={submitting} className="contact-submit">
             {submitting ? 'Sending\u2026' : `Send ${isCustom ? 'request' : 'message'}`}
           </button>
         </form>
@@ -150,24 +151,3 @@ export default function Contact() {
     </section>
   );
 }
-
-const labelStyle = { display: 'grid', gap: '0.4rem', fontSize: 'var(--size-sm)' };
-
-const inputStyle = {
-  font: 'inherit',
-  padding: '0.7em',
-  border: '1px solid var(--color-border)',
-  borderRadius: 'var(--radius)',
-  background: 'var(--color-cards)',
-  color: 'var(--color-navy)',
-};
-
-const submitStyle = {
-  justifySelf: 'start',
-  padding: '0.85em 1.75em',
-  background: 'var(--color-navy-muted)',
-  color: 'var(--color-cards)',
-  border: 'none',
-  borderRadius: 'var(--radius)',
-  fontSize: 'var(--size-sm)',
-};

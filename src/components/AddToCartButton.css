@@ -3,9 +3,9 @@
 }
 
 .add-to-cart-button {
-  background: var(--color-navy-light);
+  background: var(--color-add-to-cart-button-bg);
   color: var(--color-background);
-  border: 1px solid var(--color-navy-light);
+  border: 1px solid var(--color-add-to-cart-button-border);
   border-radius: var(--radius);
   padding: 0.75rem 1.75rem;
   font-size: var(--size-base);
@@ -15,12 +15,12 @@
 }
 
 .add-to-cart-button:hover {
-  background: var(--color-sage-light);
-  border-color: var(--color-sage-light);
+  background: var(--color-add-to-cart-button-hover-bg);
+  border-color: var(--color-add-to-cart-button-hover-border);
 }
 
 .add-to-cart-button:focus-visible {
-  outline: 2px solid var(--color-navy);
+  outline: 2px solid var(--color-add-to-cart-button-focus-outline);
   outline-offset: 2px;
 }
 
@@ -37,12 +37,12 @@
 }
 
 .cart-status-success {
-  color: var(--color-sage);
+  color: var(--color-cart-status-success);
   font-weight: 500;
 }
 
 .cart-status-info {
-  color: var(--color-navy-muted);
+  color: var(--color-cart-status-info);
   font-style: italic;
 }
 
@@ -56,10 +56,10 @@
   display: inline-flex;
   align-items: center;
   text-decoration: underline;
-  color: var(--color-navy);
 }
 
-.add-to-cart-remove:hover,
-.add-to-cart-view:hover {
-  color: var(--color-sage-light);
-}
+.add-to-cart-remove { color: var(--color-add-to-cart-remove); }
+.add-to-cart-view { color: var(--color-add-to-cart-view); }
+
+.add-to-cart-remove:hover { color: var(--color-add-to-cart-remove-hover); }
+.add-to-cart-view:hover { color: var(--color-add-to-cart-view-hover); }

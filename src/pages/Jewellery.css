@@ -14,16 +14,16 @@
   font-size: var(--size-sm);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--color-navy-light);
+  color: var(--color-jewellery-tab);
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .jewellery-tab:hover {
-  color: var(--color-sage-light);
+  color: var(--color-jewellery-tab-hover);
 }
 
 .jewellery-tab.is-active {
-  color: var(--color-navy);
+  color: var(--color-jewellery-tab-active);
   border-color: var(--color-border);
   border-bottom-color: var(--color-cards);
 }
@@ -41,7 +41,7 @@
   border-radius: var(--radius);
   border: 1px solid var(--color-border);
   background: none;
-  color: var(--color-navy);
+  color: var(--color-sort-control-select);
 }
 
 /* --- Outer wrapper: holds Type / Metal / Stone filter-groups --- */
@@ -156,7 +156,7 @@
   border-radius: var(--radius);
   border: 1px solid var(--color-border);
   background: none;
-  color: var(--color-navy);
+  color: var(--color-stone-dropdown-toggle);
 }
 
 .stone-dropdown-chevron {
@@ -204,7 +204,7 @@
 
 .stone-dropdown-empty {
   font-size: var(--size-xs);
-  color: var(--color-navy-light);
+  color: var(--color-stone-dropdown-empty);
 }
 
 .filter-group {
@@ -229,17 +229,17 @@
   border-radius: var(--radius);
   border: 1px solid var(--color-border);
   background: none;
-  color: var(--color-navy);
+  color: var(--color-filter-pill);
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
 .filter-pill:hover {
-  color: var(--color-sage-light);
-  border-color: var(--color-sage-light);
+  color: var(--color-filter-pill-hover);
+  border-color: var(--color-filter-pill-hover-border);
 }
 
 .filter-pill.is-active {
-  background: var(--color-navy-muted);
+  background: var(--color-filter-pill-active-bg);
   border-color: var(--color-border);
   color: var(--color-cards);
 }
@@ -256,8 +256,8 @@
   border: none;
   text-decoration: underline;
   font-size: var(--size-xs);
-  color: var(--color-navy-light);
+  color: var(--color-filter-clear);
   padding: 0;
 }
 
-.filter-clear:hover { color: var(--color-sage-light); }
+.filter-clear:hover { color: var(--color-filter-clear-hover); }

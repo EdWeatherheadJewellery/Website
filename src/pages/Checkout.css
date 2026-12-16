@@ -28,8 +28,8 @@
 }
 
 .payment-method-option.is-selected {
-  border-color: var(--color-sage-light);
-  box-shadow: 0 0 0 1px var(--color-sage-light);
+  border-color: var(--color-payment-method-option-selected-border);
+  box-shadow: 0 0 0 1px var(--color-payment-method-option-selected-shadow);
 }
 
 .payment-method-option input {
@@ -39,19 +39,19 @@
 .payment-method-sub {
   display: block;
   font-size: var(--size-sm);
-  color: var(--color-navy-muted);
+  color: var(--color-payment-method-sub);
 }
 
 .checkout-security-note {
   font-size: var(--size-sm);
-  color: var(--color-navy-muted);
+  color: var(--color-checkout-security-note);
   max-width: 34rem;
 }
 
 .checkout-error {
-  background: #fbeceb;
-  border: 1px solid var(--color-red);
-  color: var(--color-red);
+  background: var(--color-background);
+  border: 1px solid var(--color-checkout-error-border);
+  color: var(--color-checkout-error);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius);
   font-size: var(--size-sm);
@@ -82,7 +82,7 @@
 .form-section-label {
   font-size: var(--size-sm);
   font-weight: 600;
-  color: var(--color-navy);
+  color: var(--color-form-section-label);
   margin: var(--space-2) 0 0;
 }
 
@@ -102,7 +102,7 @@
 
 .form-field label {
   font-size: var(--size-sm);
-  color: var(--color-navy);
+  color: var(--color-form-field-label);
 }
 
 .form-field input {
@@ -112,28 +112,28 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-cards);
-  color: var(--color-navy);
+  color: var(--color-form-field-input);
   min-height: 44px;
 }
 
 .form-field input:focus-visible {
-  outline: 2px solid var(--color-navy);
+  outline: 2px solid var(--color-form-field-input-focus-outline);
   outline-offset: 1px;
 }
 
 .form-field input[aria-invalid="true"] {
-  border-color: var(--color-red);
+  border-color: var(--color-form-field-input-invalid-border);
 }
 
 .form-field-error {
-  color: var(--color-red);
+  color: var(--color-form-field-error);
   font-size: var(--size-xs);
   margin: 0;
 }
 
 .checkout-policy-note {
   font-size: var(--size-xs);
-  color: var(--color-navy-muted);
+  color: var(--color-checkout-policy-note);
   margin-top: var(--space-3);
 }
 
@@ -187,7 +187,7 @@
 }
 
 .checkout-summary-item-price {
-  color: var(--color-navy-muted);
+  color: var(--color-checkout-summary-item-price);
 }
 
 .checkout-summary-row {
@@ -205,7 +205,7 @@
 
 .checkout-summary-note {
   font-size: var(--size-xs);
-  color: var(--color-navy-muted);
+  color: var(--color-checkout-summary-note);
 }
 
 .payid-info-box {
@@ -217,7 +217,7 @@
 .payid-id {
   font-family: var(--font-display);
   font-size: var(--size-md);
-  color: var(--color-navy-light);
+  color: var(--color-payid-id);
   word-break: break-word;
   margin: 0.2rem 0;
 }

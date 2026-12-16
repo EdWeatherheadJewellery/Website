@@ -2,46 +2,145 @@
   /* Color — grounded in the stones and metals in the product line
      (labradorite chatoyancy, oxidized copper, raw silver, warm parchment) */
 
-  /* Dark mode */
- 
-  --color-border: #333c6b;
-  --color-background: #11141f;
-  --color-cards: #000000;
+    /* --color-background: #fdf9f2; */
+    --color-border: #D0C7BC;
+    --color-sage-light: #7ea48b;
+    --color-navy-light: #69809f;
+    --color-sage: #6E8074;
+    --color-navy-muted: #37414F;
+    --color-navy: #333c6b;
+    --color-background: #f9f5f2;
+    --color-white: #FFFFFF;
+    --color-red: #7C4038;
 
-  /* Eyebrow text, form labels, a:hover (except in navbar), underlining under current page on navbar,
-  button::hover (border and text) */
-  --color-sage-light: #69809f;
-  --color-sage-light: #333c6b;
-  --color-sage-light: #37414F;
+  /* Element-specific colours. Every element's colour is set via one of these;
+     each is assigned one of the base colours above. To recolour an element,
+     change its assignment here (not in the component CSS). */
 
-  /* h1, a, current page in navbar, inactive-tab headings in the gallery, image alt text, <a> text-decoration,
-  price on product-cards */
-  --color-navy-light: #37414F;
-  --color-navy-light: #333c6b;
+  /* Global elements */
+  --color-cards: var(--color-white);
+  --color-body-text: var(--color-navy);
+  --color-h1: var(--color-navy-light);
+  --color-h2: var(--color-navy-light);
+  --color-h3: var(--color-navy-light);
+  --color-p: var(--color-navy);
+  --color-li: var(--color-navy);
+  --color-a: var(--color-navy-light);
+  --color-a-hover: var(--color-sage-light);
+  /* --color-a-active: ;
+  --color-a-visited: ; */
 
-  /* Insta logo, product-card tags */
-  --color-sage: #7ea48b;
+  --color-eyebrow: var(--color-sage-light);
 
-  /* Main-button backgrounds: */
-  --color-navy-muted: #69809f;
+  /* Header */
+  --color-site-header-brand: var(--color-navy-light);
 
-  /* navbar <a>, product-card <a>, footer text, current tab heading in the gallery, form tags/inputs */
-  --color-navy: #7ea48b;
+  /* Navbar */
+  --color-site-nav-link: var(--color-navy);
+  --color-site-nav-link-hover: var(--color-navy-light);
+  --color-site-nav-link-active: var(--color-navy-light);
+  --color-site-nav-link-active-border: var(--color-sage-light);
+  --color-site-nav-cart-count-bg: var(--color-sage);
+  --color-icon-instagram: var(--color-sage);
 
-  --color-red: #7C4038;
+  /* Mobile nav */
+  --color-hamburger-icon-bar: var(--color-navy);
+  --color-mobile-nav-link: var(--color-navy);
+  --color-mobile-nav-link-hover: var(--color-navy-light);
+  --color-mobile-nav-link-active: var(--color-navy-light);
+  --color-mobile-nav-cart-count-bg: var(--color-sage);
 
-/* Light mode */
+  /* Hero */
+  --color-hero-btn-primary-bg: var(--color-navy-muted);
+  --color-hero-btn-secondary-border: var(--color-navy);
+  --color-hero-btn-secondary: var(--color-navy);
+  --color-hero-btn-secondary-hover: var(--color-sage-light);
+  --color-hero-btn-secondary-hover-border: var(--color-sage-light);
 
-     /* --color-background: #fdf9f2; */
-     --color-border: #D0C7BC;
-     --color-sage-light: #7ea48b;
-     --color-navy-light: #69809f;
-     --color-sage: #6E8074;
-     --color-navy-muted: #37414F;
-     --color-navy: #333c6b;
-     --color-background: #f9f5f2;
-     --color-cards: #FFFFFF;
-  --color-red: #7C4038;
+  /* Product card */
+  --color-product-card-sold-bg: var(--color-red);
+  --color-product-card-commission-bg: var(--color-navy-light);
+  --color-product-card-h3: var(--color-navy);
+  --color-product-card-meta: var(--color-sage);
+  --color-product-card-price: var(--color-navy-light);
+
+  /* Product modal */
+  --color-modal-close: var(--color-navy);
+  --color-modal-close-hover: var(--color-navy-light);
+  --color-modal-sold-bg: var(--color-red);
+  --color-modal-price: var(--color-navy-light);
+
+  /* Add to cart */
+  --color-add-to-cart-button-bg: var(--color-navy-light);
+  --color-add-to-cart-button-border: var(--color-navy-light);
+  --color-add-to-cart-button-hover-bg: var(--color-sage-light);
+  --color-add-to-cart-button-hover-border: var(--color-sage-light);
+  --color-add-to-cart-button-focus-outline: var(--color-navy);
+  --color-cart-status-success: var(--color-sage);
+  --color-cart-status-info: var(--color-navy-muted);
+  --color-add-to-cart-remove: var(--color-navy);
+  --color-add-to-cart-view: var(--color-navy);
+  --color-add-to-cart-remove-hover: var(--color-sage-light);
+  --color-add-to-cart-view-hover: var(--color-sage-light);
+
+  /* Jewellery / shop */
+  --color-jewellery-tab: var(--color-navy-light);
+  --color-jewellery-tab-hover: var(--color-sage-light);
+  --color-jewellery-tab-active: var(--color-navy);
+  --color-sort-control-select: var(--color-navy);
+  --color-stone-dropdown-toggle: var(--color-navy);
+  --color-stone-dropdown-empty: var(--color-navy-light);
+  --color-filter-pill: var(--color-navy);
+  --color-filter-pill-hover: var(--color-sage-light);
+  --color-filter-pill-hover-border: var(--color-sage-light);
+  --color-filter-pill-active-bg: var(--color-navy-muted);
+  --color-filter-clear: var(--color-navy-light);
+  --color-filter-clear-hover: var(--color-sage-light);
+
+  /* Product page */
+  --color-product-page-back: var(--color-navy-light);
+  --color-product-page-back-hover: var(--color-sage-light);
+  --color-product-page-sold-bg: var(--color-red);
+  --color-product-page-commission-bg: var(--color-navy-light);
+  --color-product-page-price: var(--color-navy-light);
+  --color-product-carousel-focus-outline: var(--color-navy-light);
+  --color-product-carousel-thumb-active-border: var(--color-navy-light);
+
+  /* Cart */
+  --color-cart-item-title: var(--color-navy-light);
+  --color-cart-item-price: var(--color-navy);
+  --color-cart-item-remove: var(--color-red);
+  --color-cart-item-remove-hover: var(--color-sage-light);
+  --color-cart-summary-note: var(--color-navy-muted);
+
+  /* Checkout */
+  --color-payment-method-option-selected-border: var(--color-sage-light);
+  --color-payment-method-option-selected-shadow: var(--color-sage-light);
+  --color-payment-method-sub: var(--color-navy-muted);
+  --color-checkout-security-note: var(--color-navy-muted);
+  --color-checkout-error-border: var(--color-red);
+  --color-checkout-error: var(--color-red);
+  --color-form-section-label: var(--color-navy);
+  --color-form-field-label: var(--color-navy);
+  --color-form-field-input: var(--color-navy);
+  --color-form-field-input-focus-outline: var(--color-navy);
+  --color-form-field-input-invalid-border: var(--color-red);
+  --color-form-field-error: var(--color-red);
+  --color-checkout-policy-note: var(--color-navy-muted);
+  --color-checkout-summary-item-price: var(--color-navy-muted);
+  --color-checkout-summary-note: var(--color-navy-muted);
+  --color-payid-id: var(--color-navy-light);
+
+  /* Contact */
+  --color-contact-success: var(--color-navy);
+  --color-contact-input: var(--color-navy);
+  --color-contact-file-name: var(--color-navy);
+  --color-contact-error: var(--color-red);
+  --color-contact-submit-bg: var(--color-navy-muted);
+
+  /* Order success */
+  --color-order-success-payid-id: var(--color-navy-light);
+  --color-order-success-reference: var(--color-sage);
 
   /* Type */
   /* --font-display: 'Fraunces', 'Iowan Old Style', serif; */
@@ -74,7 +173,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--color-background);
-  color: var(--color-navy);
+  color: var(--color-body-text);
   font-family: var(--font-body);
   font-size: var(--size-base);
   line-height: 1.6;
@@ -86,22 +185,23 @@ h1, h2, h3 {
   font-weight: 500;
   line-height: 1.15;
   margin: 0 0 var(--space-2);
-  color: var(--color-navy-light);
 }
 
-h1 { font-size: var(--size-2xl); font-weight: 400; }
-h2 { font-size: var(--size-lg); }
-h3 { font-size: var(--size-md); }
+h1 { font-size: var(--size-2xl); font-weight: 400; color: var(--color-h1); }
+h2 { font-size: var(--size-lg); color: var(--color-h2); }
+h3 { font-size: var(--size-md); color: var(--color-h3); }
 
-p, li { margin: 0 0 var(--space-2); color: var(--color-navy); }
+p, li { margin: 0 0 var(--space-2); }
+p { color: var(--color-p); }
+li { color: var(--color-li); }
 
 a {
-  color: var(--color-navy-light);
+  color: var(--color-a);
   /* text-decoration: none; */
 }
 
 a:hover, a:active {
-  color: var(--color-sage-light);
+  color: var(--color-a-hover);
 }
 
 .eyebrow {
@@ -109,7 +209,7 @@ a:hover, a:active {
   font-size: var(--size-xs);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--color-sage-light);
+  color: var(--color-eyebrow);
   font-weight: 500;
 }
 

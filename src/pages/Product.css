@@ -2,12 +2,12 @@
   display: inline-block;
   margin-bottom: var(--space-3);
   font-size: var(--size-sm);
-  color: var(--color-navy-light);
+  color: var(--color-product-page-back);
   text-decoration: none;
 }
 
 .product-page-back:hover {
-  color: var(--color-sage-light);
+  color: var(--color-product-page-back-hover);
 }
 
 .product-page-badge {
@@ -22,15 +22,15 @@
 }
 
 .product-page-sold {
-  background: var(--color-red);
+  background: var(--color-product-page-sold-bg);
 }
 
 .product-page-commission {
-  background: var(--color-navy-light);
+  background: var(--color-product-page-commission-bg);
 }
 
 .product-page-price {
-  color: var(--color-navy-light);
+  color: var(--color-product-page-price);
   font-weight: 600;
   font-size: var(--size-md);
   margin-top: var(--space-2);
@@ -60,7 +60,7 @@
 }
 
 .product-carousel:focus-visible {
-  outline: 2px solid var(--color-navy-light);
+  outline: 2px solid var(--color-product-carousel-focus-outline);
   outline-offset: 4px;
   border-radius: var(--radius);
 }
@@ -92,7 +92,7 @@
   width: 100%;
 }
 
-.product-carousel-nav {
+.product-carousel-nav {  /* the arrow overlays for navigating to the next/prev photo */
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -113,7 +113,7 @@
 }
 
 .product-carousel-nav:hover,
-.product-carousel-nav:focus-visible {
+.product-carousel-nav:focus-visible {  /* on hover, the arrow overlays for navigating to the next/prev photo */
   background: rgba(20, 17, 15, 0.7);
 }
 
@@ -125,7 +125,7 @@
   right: var(--space-1);
 }
 
-.product-carousel-count {
+.product-carousel-count { /* overlay showing this is the xth photo out of n photos */
   position: absolute;
   bottom: var(--space-1);
   right: var(--space-1);
@@ -170,7 +170,7 @@
 
 .product-carousel-thumb.is-active {
   opacity: 1;
-  border-color: var(--color-navy-light);
+  border-color: var(--color-product-carousel-thumb-active-border);
 }
 
 /* Wide screens: thumbnails sit beside the stage as a vertical column */
@@ -213,7 +213,6 @@
 .lightbox-backdrop {
   position: fixed;
   inset: 0;
-  /* background: rgba(20, 17, 15, 0.92); */
   background: rgba(20, 17, 15, 0.6);
   display: flex;
   align-items: center;
@@ -230,7 +229,6 @@
   object-fit: contain;
   border-radius: var(--radius);
   cursor: default;
-  border: var(--color-navy-light);
 }
 
 .lightbox-close {

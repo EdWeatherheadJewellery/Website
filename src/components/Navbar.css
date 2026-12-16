@@ -7,7 +7,7 @@
 .site-nav-link {
   text-decoration: none;
   font-size: var(--size-sm);
-  color: var(--color-navy);
+  color: var(--color-site-nav-link);
   padding-bottom: 4px;
   border-bottom: 1px solid transparent;
   transition: color 0.15s ease, border-color 0.15s ease;
@@ -15,12 +15,12 @@
 
 .site-nav-link:hover,
 .site-nav-link:focus-visible {
-  color: var(--color-navy-light);
+  color: var(--color-site-nav-link-hover);
 }
 
 .site-nav-link.is-active {
-  color: var(--color-navy-light);
-  border-bottom-color: var(--color-sage-light);
+  color: var(--color-site-nav-link-active);
+  border-bottom-color: var(--color-site-nav-link-active-border);
 }
 
 .site-nav-cart {
@@ -36,7 +36,7 @@
   padding: 0 0.3rem;
   margin-left: 0.35rem;
   border-radius: 999px;
-  background: var(--color-sage);
+  background: var(--color-site-nav-cart-count-bg);
   color: var(--color-background);
   font-size: 0.7rem;
   font-weight: 600;
@@ -53,7 +53,7 @@
   margin-bottom: var(--space-1);
   height: 1.875rem;
   width: 1.875rem;
-  background-color: var(--color-sage);
+  background-color: var(--color-icon-instagram);
   -webkit-mask-image: url('/images/instagram-logo.svg');
   mask-image: url('/images/instagram-logo.svg');
   -webkit-mask-repeat: no-repeat;
