@@ -95,12 +95,18 @@ export default function Product() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const touchStartX = useRef(null);
+  const videoRef = useRef(null);
 
   // Start at the first photo whenever we navigate to a different product.
   useEffect(() => {
     setActiveIndex(0);
     setLightboxIndex(null);
   }, [name]);
+
+  // Pause the video whenever the user moves to a different slide.
+  useEffect(() => {
+    videoRef.current?.pause();
+  }, [activeIndex]);
 
   const { products, status, reload } = useProducts();
 
@@ -123,7 +129,12 @@ export default function Product() {
     (_, i) => `/gallery/${product.name}_${leadingZero(i + 1)}.jpg`
   );
 
-  const goTo = (i) => setActiveIndex((i + photos.length) % photos.length);
+  // The video (if any) is one extra slide after the photos. "#t=0.1" makes browsers show a frame as its poster.
+  const videoSrc = `/gallery/${product.name}.mp4#t=0.1`;
+  const slideCount = photos.length + (product.has_video ? 1 : 0);
+  const stop = (e) => e.stopPropagation(); // keep video-control keys/touches from changing slides
+
+  const goTo = (i) => setActiveIndex((i + slideCount) % slideCount);
 
   function onCarouselKey(e) {
     if (e.key === 'ArrowRight') { e.preventDefault(); goTo(activeIndex + 1); }
@@ -232,9 +243,24 @@ export default function Product() {
                 />
               </button>
             ))}
+
+            {product.has_video && (
+              <div className="product-carousel-slide" aria-hidden={activeIndex !== photos.length}>
+                <video
+                  ref={videoRef}
+                  src={videoSrc}
+                  className="product-carousel-img"
+                  controls={activeIndex === photos.length}
+                  playsInline
+                  preload="metadata"
+                  onKeyDown={stop}
+                  onTouchStart={stop}
+                />
+              </div>
+            )}
           </div>
 
-          {photos.length > 1 && (
+          {slideCount > 1 && (
             <>
               <button
                 type="button"
@@ -253,13 +279,13 @@ export default function Product() {
                 &#8250;
               </button>
               <span className="product-carousel-count" aria-live="polite">
-                {activeIndex + 1} / {photos.length}
+                {activeIndex + 1} / {slideCount}
               </span>
             </>
           )}
         </div>
 
-        {photos.length > 1 && (
+        {slideCount > 1 && (
           <div className="product-carousel-thumbs">
             {photos.map((src, i) => (
               <button
@@ -273,6 +299,19 @@ export default function Product() {
                 <img src={src} alt="" loading="lazy" draggable={false} />
               </button>
             ))}
+
+            {product.has_video && (
+              <button
+                type="button"
+                className={`product-carousel-thumb${activeIndex === photos.length ? ' is-active' : ''}`}
+                onClick={() => setActiveIndex(photos.length)}
+                aria-label="Show video"
+                aria-current={activeIndex === photos.length}
+              >
+                <video src={videoSrc} preload="metadata" muted playsInline />
+                <span className="product-carousel-play" />
+              </button>
+            )}
           </div>
         )}
       </div>

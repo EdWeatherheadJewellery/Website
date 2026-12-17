@@ -185,14 +185,34 @@
   cursor: pointer;
   opacity: 0.8;
   transition: opacity 0.15s ease, border-color 0.15s ease;
+  position: relative; /* anchors the video thumbnail's play triangle */
 }
 
-.product-carousel-thumb img {
+.product-carousel-thumb img,
+.product-carousel-thumb video {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   display: block;
   width: 100%;
   border-radius: calc(var(--radius) - 2px);
+}
+
+/* Play-button triangle on the video thumbnail */
+.product-carousel-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-40%, -50%);
+  border-style: solid;
+  border-width: 0.6rem 0 0.6rem 1rem;
+  border-color: transparent transparent transparent var(--color-cards);
+  filter: drop-shadow(0 0 3px rgba(20, 17, 15, 0.7));
+  pointer-events: none;
+}
+
+/* The video slide isn't clickable for the lightbox, so no zoom cursor. */
+video.product-carousel-img {
+  cursor: default;
 }
 
 .product-carousel-thumb:hover,
