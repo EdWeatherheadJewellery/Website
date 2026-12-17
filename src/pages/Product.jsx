@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useProducts } from '../context/ProductsContext';
 import CatalogueStatus from '../components/CatalogueStatus';
 import AddToCartButton from '../components/AddToCartButton';
+import { descrHasHtml, descrToPlainText } from '../utils/descr';
 import '../components/ProductCard.css';
 import './Product.css';
 
@@ -90,6 +91,7 @@ function NotFoundProduct() {
 
 export default function Product() {
   const { name } = useParams();
+  const navigate = useNavigate();
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const touchStartX = useRef(null);
@@ -139,7 +141,20 @@ export default function Product() {
     if (Math.abs(dx) > 40) goTo(activeIndex + (dx < 0 ? 1 : -1));
   }
 
-  const metaDescription = (product.descr || `${product.title} — handmade jewellery.`)
+  // Links inside a description that point to other pages on this site: use the router
+  // (no full page reload). Anything else (external links, modified clicks) behaves normally.
+  function onDescrClick(e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a');
+    if (!link || link.target) return;
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('/') && !href.startsWith('//')) {
+      e.preventDefault();
+      navigate(href);
+    }
+  }
+
+  const metaDescription = (descrToPlainText(product.descr) || `${product.title} — handmade jewellery.`)
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 200);
@@ -262,7 +277,16 @@ export default function Product() {
         )}
       </div>
 
-      {product.descr && <p className="product-page-descr">{product.descr}</p>}
+      {product.descr && (descrHasHtml(product.descr) ? (
+        // Safe to insert as HTML: the import API only ever stores a short list of allowed tags.
+        <div
+          className="product-page-descr"
+          onClick={onDescrClick}
+          dangerouslySetInnerHTML={{ __html: product.descr }}
+        />
+      ) : (
+        <p className="product-page-descr product-page-descr--plain">{product.descr}</p>
+      ))}
 
       {lightboxIndex !== null && (
         <Lightbox

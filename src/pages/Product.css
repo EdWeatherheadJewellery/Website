@@ -37,12 +37,44 @@
 }
 
 .product-page-descr {
-  white-space: pre-line;
   margin-top: var(--space-4);
   max-width: 60ch;
   margin-left: auto;
   margin-right: auto;
+}
 
+/* Descriptions saved as plain text (before HTML was allowed) keep their line breaks. */
+.product-page-descr--plain {
+  white-space: pre-line;
+}
+
+/* HTML descriptions: paragraphs, lists, subheadings, links. */
+.product-page-descr > :last-child {
+  margin-bottom: 0;
+}
+
+.product-page-descr ul,
+.product-page-descr ol {
+  margin: 0 0 var(--space-2);
+  padding-left: 1.4em;
+}
+
+.product-page-descr li > ul,
+.product-page-descr li > ol {
+  margin-top: var(--space-2);
+}
+
+.product-page-descr h3,
+.product-page-descr h4 {
+  margin: var(--space-3) 0 var(--space-2);
+}
+
+.product-page-descr h3 {
+  font-size: var(--size-md);
+}
+
+.product-page-descr h4 {
+  font-size: var(--size-sm);
 }
 
 
