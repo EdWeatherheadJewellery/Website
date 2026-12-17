@@ -7,7 +7,7 @@ export default function ProductCard({ product }) {
   return (
     <Link to={`/shop/${product.name}`} className="product-card">
       <div className="product-card-image-wrap">
-        <img src={thumb} alt={product.title} className="product-card-image" loading="lazy" />
+        <img src={thumb} alt={product.photoAlts?.[0]?.trim() || product.title} className="product-card-image" loading="lazy" />
         {product.commission ? (
           <span className="product-card-badge product-card-commission">By request</span>
         ) : (

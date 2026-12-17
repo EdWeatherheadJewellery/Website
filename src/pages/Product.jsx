@@ -26,7 +26,7 @@ function scrollToMainIfHeaderVisible() {
   }
 }
 
-function Lightbox({ photos, index, onClose, onChange }) {
+function Lightbox({ photos, alts, index, onClose, onChange }) {
   useEffect(() => {
     function onKey(e) {
       if (e.key === 'Escape') onClose();
@@ -57,7 +57,7 @@ function Lightbox({ photos, index, onClose, onChange }) {
 
       <img
         src={photos[index]}
-        alt=""
+        alt={alts[index]}
         className="lightbox-img"
         onClick={(e) => e.stopPropagation()}
       />
@@ -128,6 +128,9 @@ export default function Product() {
     { length: product.pics },
     (_, i) => `/gallery/${product.name}_${leadingZero(i + 1)}.jpg`
   );
+
+  // Alt text for photo i: the text saved for that photo, or a plain default when there isn't any.
+  const photoAlt = (i) => (product.photoAlts?.[i] || '').trim() || `${product.title} — photo ${i + 1}`;
 
   // The video (if any) is one extra slide after the photos. "#t=0.1" makes browsers show a frame as its poster.
   const videoSrc = `/gallery/${product.name}.mp4#t=0.1`;
@@ -230,13 +233,13 @@ export default function Product() {
                 type="button"
                 className="product-carousel-slide"
                 onClick={() => { setLightboxIndex(i); scrollToMainIfHeaderVisible(); }}
-                aria-label={`View photo ${i + 1} of ${product.title} full size`}
+                aria-label={`${photoAlt(i)} — view full size`}
                 aria-hidden={i !== activeIndex}
                 tabIndex={i === activeIndex ? 0 : -1}
               >
                 <img
                   src={src}
-                  alt={`${product.title} — photo ${i + 1}`}
+                  alt={photoAlt(i)}
                   className="product-carousel-img"
                   loading={i === 0 ? 'eager' : 'lazy'}
                   draggable={false}
@@ -330,6 +333,7 @@ export default function Product() {
       {lightboxIndex !== null && (
         <Lightbox
           photos={photos}
+          alts={photos.map((_, i) => photoAlt(i))}
           index={lightboxIndex}
           onClose={() => setLightboxIndex(null)}
           onChange={(i) => { setLightboxIndex(i); setActiveIndex(i); }}
