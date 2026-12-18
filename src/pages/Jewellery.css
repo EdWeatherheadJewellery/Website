@@ -25,7 +25,7 @@
 .jewellery-tab.is-active {
   color: var(--color-jewellery-tab-active);
   border-color: var(--color-border);
-  border-bottom-color: var(--color-cards);
+  border-bottom-color: var(--color-background);
 }
 
 .sort-control {
@@ -177,7 +177,7 @@
   padding: 0.6em;
   border-radius: var(--radius);
   border: 1px solid var(--color-border);
-  background: var(--color-cards);
+  background: var(--color-background-strong);
 }
 
 .stone-dropdown-search {
@@ -241,11 +241,11 @@
 .filter-pill.is-active {
   background: var(--color-filter-pill-active-bg);
   border-color: var(--color-border);
-  color: var(--color-cards);
+  color: var(--color-background-strong);
 }
 
 .filter-pill.is-active:hover {
-  color: var(--color-cards);
+  color: var(--color-background-strong);
   border-color: var(--color-border);
 }
 

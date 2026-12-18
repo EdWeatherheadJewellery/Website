@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="75mm"
-   height="75mm"
-   viewBox="0 0 75 75"
+   width="79.879196mm"
+   height="79.879204mm"
+   viewBox="0 0 79.879196 79.879204"
    version="1.1"
    id="svg1"
    xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -58,10 +58,104 @@
   </defs>
   <g
      id="layer1">
+    <circle
+       style="display:inline;fill:none;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="path1-0-8"
+       cx="39.939602"
+       cy="39.939602"
+       r="37.439602" />
+    <circle
+       style="display:inline;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="circle24-5"
+       cx="-40.028484"
+       cy="56.458118"
+       r="4"
+       transform="rotate(-45)" />
+    <circle
+       style="display:inline;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="circle25-31"
+       cx="-32.028347"
+       cy="56.458439"
+       r="4"
+       transform="rotate(-45)" />
+    <rect
+       style="display:inline;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="rect25-0"
+       width="8"
+       height="8"
+       x="-40.028484"
+       y="52.458118"
+       transform="rotate(-45)" />
+    <circle
+       style="display:inline;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="circle24-3-7"
+       cx="88.505814"
+       cy="-0.019337194"
+       r="4"
+       transform="rotate(45)" />
+    <circle
+       style="display:inline;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="circle25-3-5"
+       cx="96.505951"
+       cy="-0.019016759"
+       r="4"
+       transform="rotate(45)" />
+    <rect
+       style="display:inline;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="rect25-4-0"
+       width="8"
+       height="8"
+       x="88.505814"
+       y="-4.0193372"
+       transform="rotate(45)" />
+    <circle
+       style="display:inline;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="circle24-3-4-4"
+       cx="-24.311804"
+       cy="0.11782232"
+       r="4.0000405"
+       transform="matrix(-0.70711391,-0.70709966,0.70711391,-0.70709966,0,0)" />
+    <circle
+       style="display:inline;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="circle25-3-2-5"
+       cx="-16.311583"
+       cy="0.11814275"
+       r="4.0000405"
+       transform="matrix(-0.70711391,-0.70709966,0.70711391,-0.70709966,0,0)" />
+    <rect
+       style="display:inline;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="rect25-4-7-4"
+       width="8.0000811"
+       height="8.0000811"
+       x="-24.311804"
+       y="-3.8822234"
+       transform="matrix(-0.70711391,-0.70709966,0.70711391,-0.70709966,0,0)" />
+    <circle
+       style="display:inline;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="circle26-5"
+       cx="32.1661"
+       cy="56.359371"
+       r="3.999974"
+       transform="matrix(0.70710218,-0.70711139,0.70710218,0.70711139,0,0)" />
+    <circle
+       style="display:inline;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="circle27-6"
+       cx="40.166191"
+       cy="56.359692"
+       r="3.999974"
+       transform="matrix(0.70710218,-0.70711139,0.70710218,0.70711139,0,0)" />
+    <rect
+       style="display:inline;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="rect27-4"
+       width="7.999948"
+       height="7.999948"
+       x="32.1661"
+       y="52.359402"
+       transform="matrix(0.70710218,-0.70711139,0.70710218,0.70711139,0,0)" />
     <g
-       id="g1"
+       id="g2"
        style="display:inline"
-       transform="translate(-49.662901,-89.808592)">
+       transform="translate(-47.232398,-87.378393)">
       <circle
          style="display:inline;fill:url(#radialGradient48-1);stroke:none;stroke-width:3.01907;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
          id="circle1-4"
@@ -78,31 +172,31 @@
     <ellipse
        style="display:inline;fill:#ffffff;fill-opacity:0.854722;stroke:none;stroke-width:0.470872;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
        id="ellipse2"
-       cx="37.288628"
-       cy="20.2848"
-       ry="10"
-       rx="21.155392" />
+       cx="39.719131"
+       cy="22.715006"
+       rx="21.155392"
+       ry="10" />
     <g
        id="g4"
        style="display:inline"
-       transform="translate(-60.000007,-80.249702)">
+       transform="translate(-57.569504,-77.819506)">
       <text
          xml:space="preserve"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.7528px;font-family:'Noto Serif', serif;-inkscape-font-specification:'Noto Serif, serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;display:inline;fill:#333c6b;fill-opacity:1;stroke:#333c6b;stroke-width:1;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.7528px;font-family:'Bookman Old Style';-inkscape-font-specification:'Bookman Old Style, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;display:inline;fill:#333c6b;fill-opacity:1;stroke:#333c6b;stroke-width:1;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
          x="97.241623"
          y="113.56805"
          id="text3"><tspan
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.7528px;font-family:'Noto Serif', serif;-inkscape-font-specification:'Noto Serif, serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#333c6b;fill-opacity:1;stroke:#333c6b;stroke-width:1;stroke-dasharray:none;stroke-opacity:1"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:25.7528px;font-family:'Bookman Old Style';-inkscape-font-specification:'Bookman Old Style, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#333c6b;fill-opacity:1;stroke:#333c6b;stroke-width:1;stroke-dasharray:none;stroke-opacity:1"
            x="97.241623"
            y="113.56805"
            id="tspan2">Ed</tspan></text>
       <text
          xml:space="preserve"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:31.75px;font-family:'Noto Serif', serif;-inkscape-font-specification:'Noto Serif, serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;display:inline;fill:#333c6b;fill-opacity:1;stroke:#333c6b;stroke-width:1;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:31.75px;font-family:'Noto Serif';-inkscape-font-specification:'Noto Serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;display:inline;fill:#333c6b;fill-opacity:1;stroke:#333c6b;stroke-width:1;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
          x="97.500008"
          y="142.37006"
          id="text4"><tspan
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:31.75px;font-family:'Noto Serif', serif;-inkscape-font-specification:'Noto Serif, serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#333c6b;fill-opacity:1;stroke:#333c6b;stroke-width:1;stroke-dasharray:none;stroke-opacity:1"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:31.75px;font-family:'Noto Serif';-inkscape-font-specification:'Noto Serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#333c6b;fill-opacity:1;stroke:#333c6b;stroke-width:1;stroke-dasharray:none;stroke-opacity:1"
            x="97.500008"
            y="142.37006"
            id="tspan4">W</tspan></text>
@@ -110,7 +204,7 @@
     <g
        id="g13-1"
        style="display:inline"
-       transform="translate(-49.662901,-89.808592)">
+       transform="translate(-47.232398,-87.378393)">
       <circle
          style="display:inline;fill:none;stroke:#2b3b67;stroke-width:3.01907;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
          id="circle4-2"
@@ -210,11 +304,11 @@
        style="display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
        id="path13"
        d="M 70.579244,113.36391 41.727039,78.27683 6.2103057,106.59846 30.664284,68.31588 -7.2464637,43.289325 36.719131,54.716473 48.805734,10.927578 l 2.718253,45.344948 45.38068,-2.03647 -42.285622,16.597572 z"
-       transform="matrix(0.09344031,0,0,0.09344031,6.9807312,20.660098)" />
+       transform="matrix(0.09344031,0,0,0.09344031,9.411234,23.090297)" />
     <path
        style="display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
        id="path14"
        d="M 70.579244,113.36391 41.727039,78.27683 6.2103057,106.59846 30.664284,68.31588 -7.2464637,43.289325 36.719131,54.716473 48.805734,10.927578 l 2.718253,45.344948 45.38068,-2.03647 -42.285622,16.597572 z"
-       transform="matrix(0.09344031,0,0,0.09344031,60.762379,28.611998)" />
+       transform="matrix(0.09344031,0,0,0.09344031,63.192882,31.042197)" />
   </g>
 </svg>

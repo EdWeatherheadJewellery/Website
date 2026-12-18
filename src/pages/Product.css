@@ -12,7 +12,7 @@
 
 .product-page-badge {
   display: inline-block;
-  color: var(--color-cards);
+  color: var(--color-background-strong);
   font-size: var(--size-xs);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -135,8 +135,8 @@
   justify-content: center;
   border: none;
   border-radius: 50%;
-  background: rgba(20, 17, 15, 0.45);
-  color: var(--color-cards);
+  background: var(--color-shadow-2);
+  color: var(--color-background-strong);
   font-size: 1.75rem;
   line-height: 1;
   padding: 0 0 0.2rem;
@@ -146,7 +146,7 @@
 
 .product-carousel-nav:hover,
 .product-carousel-nav:focus-visible {  /* on hover, the arrow overlays for navigating to the next/prev photo */
-  background: rgba(20, 17, 15, 0.7);
+  background: var(--color-shadow-3);
 }
 
 .product-carousel-prev {
@@ -161,8 +161,8 @@
   position: absolute;
   bottom: var(--space-1);
   right: var(--space-1);
-  background: rgba(20, 17, 15, 0.55);
-  color: var(--color-cards);
+  background: var(--color-shadow-2);
+  color: var(--color-background-strong);
   font-size: var(--size-xs);
   padding: 2px 8px;
   border-radius: var(--radius);
@@ -205,8 +205,8 @@
   transform: translate(-40%, -50%);
   border-style: solid;
   border-width: 0.6rem 0 0.6rem 1rem;
-  border-color: transparent transparent transparent var(--color-cards);
-  filter: drop-shadow(0 0 3px rgba(20, 17, 15, 0.7));
+  border-color: transparent transparent transparent var(--color-background-strong);
+  filter: drop-shadow(0 0 3px var(--color-shadow-3));
   pointer-events: none;
 }
 
@@ -265,7 +265,7 @@ video.product-carousel-img {
 .lightbox-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(20, 17, 15, 0.6);
+  background: var(--color-shadow-3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -289,7 +289,7 @@ video.product-carousel-img {
   right: var(--space-3);
   background: none;
   border: none;
-  color: var(--color-cards);
+  color: var(--color-background-strong);
   font-size: 2rem;
   line-height: 1;
 }
@@ -304,7 +304,7 @@ video.product-carousel-img {
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: var(--color-cards);
+  color: var(--color-background-strong);
   font-size: 3rem;
   line-height: 1;
   padding: var(--space-2);

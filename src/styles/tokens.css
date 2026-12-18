@@ -1,66 +1,57 @@
 :root {
   /* Color — grounded in the stones and metals in the product line
-     (labradorite chatoyancy, oxidized copper, raw silver, warm parchment) */
+     (labradorite chatoyancy, oxidized copper, raw silver, warm parchment).
+     Dark theme: same hues as the original light palette, lifted where
+     needed so text keeps WCAG AA contrast on the dark surfaces. */
 
-       /* Dark mode */
- 
-  --color-border: #333c6b;
+  /* Surfaces and lines */
   --color-background: #11141f;
-  --color-cards: #000000;
+  --color-background-strong: #000000;
+  --color-white: #FFFFFF;
+  --color-border: #2A3145;
+  --color-border-strong: #3F4A63;
 
-  /* Eyebrow text, form labels, a:hover (except in navbar), underlining under current page on navbar,
-  button::hover (border and text) */
-  --color-sage-light: #69809f;
-  --color-sage-light: #333c6b;
-  --color-sage-light: #37414F;
-
-  /* h1, a, current page in navbar, inactive-tab headings in the gallery, image alt text, <a> text-decoration,
-  price on product-cards */
-  --color-navy-light: #37414F;
-  --color-navy-light: #333c6b;
-
-  /* Insta logo, product-card tags */
-  --color-sage: #7ea48b;
-
-  /* Main-button backgrounds: */
-  --color-navy-muted: #69809f;
-
-  /* navbar <a>, product-card <a>, footer text, current tab heading in the gallery, form tags/inputs */
-  --color-navy: #7ea48b;
-
-  --color-red: #7C4038;
+  /* Text */
+  --color-text: #e0dde8;
+  --color-text-muted: #a9b0bf;
 
 
-  
-/* Light mode */
+  /* Mist blue (old navy-light) */
+  --color-navy-light: #8FA6C6;
+  --color-navy-light-hover: #B3C4DD;
 
-    /* --color-background: #fdf9f2; */
-    --color-border: #D0C7BC;
-    --color-sage-light: #7ea48b;
-    --color-navy-light: #69809f;
-    --color-sage: #6E8074;
-    --color-navy-muted: #37414F;
-    --color-navy: #333c6b;
-    --color-background: #f9f5f2;
-    --color-white: #FFFFFF;
-    --color-red: #7C4038;
+  /* Sage */
+  --color-sage-light: #8DB79C;
+  --color-sage-hover: #A9D0B8;
+  --color-sage: #7B9283;
+
+  /* Fills (white text sits on these) */
+  --color-indigo: #46548A;
+  --color-sage-deep: #4F7A63;
+  --color-mist-deep: #5E7595;
+
+  /* Red: fill for badges (white text), light for error text */
+  --color-red: #8A453C;
+  --color-red-light: #E39A8E;
+
+  --color-shadow-1: rgba(228, 209, 197, 0.2);
+  --color-shadow-2: rgba(228, 209, 197, 0.5);
+  --color-shadow-3: rgba(228, 209, 197, 0.75);
+
 
   /* Element-specific colours. Every element's colour is set via one of these;
      each is assigned one of the base colours above. To recolour an element,
      change its assignment here (not in the component CSS). */
 
-
-
   /* Global elements */
-  --color-cards: var(--color-white);
-  --color-body-text: var(--color-navy);
+  --color-body-text: var(--color-text);
   --color-h1: var(--color-navy-light);
   --color-h2: var(--color-navy-light);
   --color-h3: var(--color-navy-light);
-  --color-p: var(--color-navy);
-  --color-li: var(--color-navy);
+  --color-p: var(--color-text);
+  --color-li: var(--color-text);
   --color-a: var(--color-navy-light);
-  --color-a-hover: var(--color-sage-light);
+  --color-a-hover: var(--color-sage-hover);
   /* --color-a-active: ;
   --color-a-visited: ; */
 
@@ -70,111 +61,118 @@
   --color-site-header-brand: var(--color-navy-light);
 
   /* Navbar */
-  --color-site-nav-link: var(--color-navy);
-  --color-site-nav-link-hover: var(--color-navy-light);
-  --color-site-nav-link-active: var(--color-navy-light);
+  --color-site-nav-link: var(--color-text);
+  --color-site-nav-link-hover: var(--color-navy-light-hover);
+  --color-site-nav-link-active: var(--color-navy-light-hover);
   --color-site-nav-link-active-border: var(--color-sage-light);
-  --color-site-nav-cart-count-bg: var(--color-sage);
+  --color-site-nav-cart-count-bg: var(--color-sage-deep);
   --color-icon-instagram: var(--color-sage);
 
   /* Mobile nav */
-  --color-hamburger-icon-bar: var(--color-navy);
-  --color-mobile-nav-link: var(--color-navy);
-  --color-mobile-nav-link-hover: var(--color-navy-light);
-  --color-mobile-nav-link-active: var(--color-navy-light);
-  --color-mobile-nav-cart-count-bg: var(--color-sage);
+  --color-hamburger-icon-bar: var(--color-text);
+  --color-mobile-nav-link: var(--color-text);
+  --color-mobile-nav-link-hover: var(--color-navy-light-hover);
+  --color-mobile-nav-link-active: var(--color-navy-light-hover);
+  --color-mobile-nav-cart-count-bg: var(--color-sage-deep);
 
-  /* Hero */
-  --color-hero-btn-primary-bg: var(--color-navy-muted);
-  --color-hero-btn-secondary-border: var(--color-navy);
-  --color-hero-btn-secondary: var(--color-navy);
-  --color-hero-btn-secondary-hover: var(--color-sage-light);
-  --color-hero-btn-secondary-hover-border: var(--color-sage-light);
+  /* Buttons — only two types: primary and secondary.
+     Use these for every button (hero, add to cart, form submit). */
+  --color-btn-primary-bg: var(--color-indigo);
+  --color-btn-primary-text: var(--color-white);
+  --color-btn-primary-border: var(--color-indigo);
+  --color-btn-primary-hover-bg: var(--color-sage-deep);
+  --color-btn-primary-hover-text: var(--color-white);
+  --color-btn-primary-hover-border: var(--color-sage-deep);
+  --color-btn-primary-focus-outline: var(--color-navy-light);
+
+  --color-btn-secondary-bg: transparent;
+  --color-btn-secondary-text: var(--color-navy-light);
+  --color-btn-secondary-border: var(--color-navy-light);
+  --color-btn-secondary-hover-bg: transparent;
+  --color-btn-secondary-hover-text: var(--color-sage-hover);
+  --color-btn-secondary-hover-border: var(--color-sage-hover);
+  --color-btn-secondary-focus-outline: var(--color-navy-light);
 
   /* Product card */
   --color-product-card-sold-bg: var(--color-red);
-  --color-product-card-commission-bg: var(--color-navy-light);
-  --color-product-card-h3: var(--color-navy);
+  --color-product-card-commission-bg: var(--color-mist-deep);
+  --color-product-card-h3: var(--color-text);
   --color-product-card-meta: var(--color-sage);
   --color-product-card-price: var(--color-navy-light);
 
   /* Product modal */
-  --color-modal-close: var(--color-navy);
-  --color-modal-close-hover: var(--color-navy-light);
+  --color-modal-close: var(--color-text);
+  --color-modal-close-hover: var(--color-navy-light-hover);
   --color-modal-sold-bg: var(--color-red);
   --color-modal-price: var(--color-navy-light);
 
-  /* Add to cart */
-  --color-add-to-cart-button-bg: var(--color-navy-light);
-  --color-add-to-cart-button-border: var(--color-navy-light);
-  --color-add-to-cart-button-hover-bg: var(--color-sage-light);
-  --color-add-to-cart-button-hover-border: var(--color-sage-light);
-  --color-add-to-cart-button-focus-outline: var(--color-navy);
-  --color-cart-status-success: var(--color-sage);
-  --color-cart-status-info: var(--color-navy-muted);
-  --color-add-to-cart-remove: var(--color-navy);
-  --color-add-to-cart-view: var(--color-navy);
-  --color-add-to-cart-remove-hover: var(--color-sage-light);
-  --color-add-to-cart-view-hover: var(--color-sage-light);
+  /* Add to cart text links (remove / view cart) */
+  --color-add-to-cart-remove: var(--color-text);
+  --color-add-to-cart-view: var(--color-text);
+  --color-add-to-cart-remove-hover: var(--color-sage-hover);
+  --color-add-to-cart-view-hover: var(--color-sage-hover);
+
+  /* Cart status */
+  --color-cart-status-success: var(--color-sage-light);
+  --color-cart-status-info: var(--color-text-muted);
 
   /* Jewellery / shop */
   --color-jewellery-tab: var(--color-navy-light);
-  --color-jewellery-tab-hover: var(--color-sage-light);
-  --color-jewellery-tab-active: var(--color-navy);
-  --color-sort-control-select: var(--color-navy);
-  --color-stone-dropdown-toggle: var(--color-navy);
+  --color-jewellery-tab-hover: var(--color-sage-hover);
+  --color-jewellery-tab-active: var(--color-text);
+  --color-sort-control-select: var(--color-text);
+  --color-stone-dropdown-toggle: var(--color-text);
   --color-stone-dropdown-empty: var(--color-navy-light);
-  --color-filter-pill: var(--color-navy);
-  --color-filter-pill-hover: var(--color-sage-light);
-  --color-filter-pill-hover-border: var(--color-sage-light);
-  --color-filter-pill-active-bg: var(--color-navy-muted);
+  --color-filter-pill: var(--color-text);
+  --color-filter-pill-hover: var(--color-sage-hover);
+  --color-filter-pill-hover-border: var(--color-sage-hover);
+  --color-filter-pill-active-bg: var(--color-indigo);
   --color-filter-clear: var(--color-navy-light);
-  --color-filter-clear-hover: var(--color-sage-light);
+  --color-filter-clear-hover: var(--color-sage-hover);
 
   /* Product page */
   --color-product-page-back: var(--color-navy-light);
-  --color-product-page-back-hover: var(--color-sage-light);
+  --color-product-page-back-hover: var(--color-sage-hover);
   --color-product-page-sold-bg: var(--color-red);
-  --color-product-page-commission-bg: var(--color-navy-light);
+  --color-product-page-commission-bg: var(--color-mist-deep);
   --color-product-page-price: var(--color-navy-light);
   --color-product-carousel-focus-outline: var(--color-navy-light);
   --color-product-carousel-thumb-active-border: var(--color-navy-light);
 
   /* Cart */
   --color-cart-item-title: var(--color-navy-light);
-  --color-cart-item-price: var(--color-navy);
-  --color-cart-item-remove: var(--color-red);
-  --color-cart-item-remove-hover: var(--color-sage-light);
-  --color-cart-summary-note: var(--color-navy-muted);
+  --color-cart-item-price: var(--color-text);
+  --color-cart-item-remove: var(--color-red-light);
+  --color-cart-item-remove-hover: var(--color-sage-hover);
+  --color-cart-summary-note: var(--color-text-muted);
 
   /* Checkout */
   --color-payment-method-option-selected-border: var(--color-sage-light);
   --color-payment-method-option-selected-shadow: var(--color-sage-light);
-  --color-payment-method-sub: var(--color-navy-muted);
-  --color-checkout-security-note: var(--color-navy-muted);
-  --color-checkout-error-border: var(--color-red);
-  --color-checkout-error: var(--color-red);
-  --color-form-section-label: var(--color-navy);
-  --color-form-field-label: var(--color-navy);
-  --color-form-field-input: var(--color-navy);
-  --color-form-field-input-focus-outline: var(--color-navy);
-  --color-form-field-input-invalid-border: var(--color-red);
-  --color-form-field-error: var(--color-red);
-  --color-checkout-policy-note: var(--color-navy-muted);
-  --color-checkout-summary-item-price: var(--color-navy-muted);
-  --color-checkout-summary-note: var(--color-navy-muted);
+  --color-payment-method-sub: var(--color-text-muted);
+  --color-checkout-security-note: var(--color-text-muted);
+  --color-checkout-error-border: var(--color-red-light);
+  --color-checkout-error: var(--color-red-light);
+  --color-form-section-label: var(--color-text);
+  --color-form-field-label: var(--color-text);
+  --color-form-field-input: var(--color-text);
+  --color-form-field-input-focus-outline: var(--color-navy-light);
+  --color-form-field-input-invalid-border: var(--color-red-light);
+  --color-form-field-error: var(--color-red-light);
+  --color-checkout-policy-note: var(--color-text-muted);
+  --color-checkout-summary-item-price: var(--color-text-muted);
+  --color-checkout-summary-note: var(--color-text-muted);
   --color-payid-id: var(--color-navy-light);
 
   /* Contact */
-  --color-contact-success: var(--color-navy);
-  --color-contact-input: var(--color-navy);
-  --color-contact-file-name: var(--color-navy);
-  --color-contact-error: var(--color-red);
-  --color-contact-submit-bg: var(--color-navy-muted);
+  --color-contact-success: var(--color-text);
+  --color-contact-input: var(--color-text);
+  --color-contact-file-name: var(--color-text);
+  --color-contact-error: var(--color-red-light);
 
   /* Order success */
   --color-order-success-payid-id: var(--color-navy-light);
-  --color-order-success-reference: var(--color-sage);
+  --color-order-success-reference: var(--color-sage-light);
 
   /* Type */
   /* --font-display: 'Fraunces', 'Iowan Old Style', serif; */
@@ -281,6 +279,92 @@ section.container > .filter-clear {
 button {
   font-family: var(--font-body);
   cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Buttons — only two types: primary and secondary.
+   Colours come from the --color-btn-* tokens above. To make another element
+   look like a button, add its class to one of the two lists below (or use
+   .btn-primary / .btn-secondary) instead of writing new button styles. */
+:is(
+  .btn-primary,
+  .btn-secondary,
+  .hero-btn-primary,
+  .hero-btn-secondary,
+  .add-to-cart-button,
+  .contact-submit,
+  .checkout-coupon-row button,
+  .catalogue-status-retry
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px; /* comfortable tap target on mobile */
+  padding: 0.85em 1.5em;
+  font-family: var(--font-body);
+  font-size: var(--size-sm);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Primary */
+:is(.btn-primary, .hero-btn-primary, .add-to-cart-button, .contact-submit) {
+  background: var(--color-btn-primary-bg);
+  color: var(--color-btn-primary-text);
+  border-color: var(--color-btn-primary-border);
+}
+
+:is(.btn-primary, .hero-btn-primary, .add-to-cart-button, .contact-submit):hover:not(:disabled) {
+  background: var(--color-btn-primary-hover-bg);
+  color: var(--color-btn-primary-hover-text);
+  border-color: var(--color-btn-primary-hover-border);
+}
+
+:is(.btn-primary, .hero-btn-primary, .add-to-cart-button, .contact-submit):focus-visible {
+  outline: 2px solid var(--color-btn-primary-focus-outline);
+  outline-offset: 2px;
+}
+
+/* Secondary */
+:is(
+  .btn-secondary,
+  .hero-btn-secondary,
+  .checkout-coupon-row button,
+  .catalogue-status-retry
+) {
+  background: var(--color-btn-secondary-bg);
+  color: var(--color-btn-secondary-text);
+  border-color: var(--color-btn-secondary-border);
+}
+
+:is(
+  .btn-secondary,
+  .hero-btn-secondary,
+  .checkout-coupon-row button,
+  .catalogue-status-retry
+):hover:not(:disabled) {
+  background: var(--color-btn-secondary-hover-bg);
+  color: var(--color-btn-secondary-hover-text);
+  border-color: var(--color-btn-secondary-hover-border);
+}
+
+:is(
+  .btn-secondary,
+  .hero-btn-secondary,
+  .checkout-coupon-row button,
+  .catalogue-status-retry
+):focus-visible {
+  outline: 2px solid var(--color-btn-secondary-focus-outline);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

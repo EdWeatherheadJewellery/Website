@@ -7,7 +7,7 @@ import './SparkleBackground.css';
 //   2. Everything it creates is cleaned up on unmount.
 
 const COLORS = [
-  '#FFFFFF',
+  // '#FFFFFF',
   // '#FFFFFF',
 
   // 'hsl(33, 30%, 93%)',
@@ -21,20 +21,20 @@ const COLORS = [
   // 'hsl(180, 80%, 92%)',  //cyan
   // 'hsl(240, 80%, 97%)', //blue
 // For a black background:
-  // '#FFFFFF44', //white
-  // '#FFFFFF44', //white
-  // '#00000044', //black
-  // 'hsla(300, 100%, 86%, 0.1)', //magenta
-  // 'hsla(60, 100%, 81%, 0.1)',  //yellow
-  // 'hsla(0, 100%, 87%, 0.1)',  //red
-  // // 'hsla(120, 100%, 83%, 0.1)', //green
-  // // 'hsla(180, 100%, 82%, 0.1)',  //cyan
-  // // 'hsla(240, 100%, 87%, 0.1)', //blue
+  '#FFFFFF20', //white
+  '#FFFFFF20', //white
+  '#00000040', //black
+  'hsla(300, 100%, 86%, 0.08)', //magenta
+  'hsla(60, 100%, 81%, 0.08)',  //yellow
+  'hsla(0, 100%, 87%, 0.08)',  //red
+  // 'hsla(120, 100%, 83%, 0.1)', //green
+  // 'hsla(180, 100%, 82%, 0.1)',  //cyan
+  // 'hsla(240, 100%, 87%, 0.1)', //blue
 ];
 
-const SPARKLES_PER_LAYER = 15;
+const SPARKLES_PER_LAYER = 8;
 const SPARKLE_SIZE_INCREASE = 1;  // multiplier to adjut the average size of sparkles
-const LAYERS = 10;  // number of layers (more layers leads to more variety)
+const LAYERS = 8;  // number of layers (more layers leads to more variety)
 const RARITY_MIN = 1000; // Multiplier; A higher number means it's rarer to see sparkles appear
 const RARITY_MAX = 100; // Gets added after multiplying; A higher number makes it even rarer to see sparkles appear
 const THRESHOLD = 50;  // A higher number makes sparkles stay visible for longer

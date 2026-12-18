@@ -25,34 +25,7 @@
   margin-top: var(--space-3);
 }
 
-.hero-btn {
-  display: inline-block;
-  text-decoration: none;
-  padding: 0.85em 1.5em;
-  font-size: var(--size-sm);
-  border-radius: var(--radius);
-  letter-spacing: 0.02em;
-  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.hero-btn-primary {
-  background: var(--color-hero-btn-primary-bg);
-  color: var(--color-cards);
-}
-
-.hero-btn-primary:hover {
-  opacity: 0.85;
-}
-
-.hero-btn-secondary {
-  border: 1px solid var(--color-hero-btn-secondary-border);
-  color: var(--color-hero-btn-secondary);
-}
-
-.hero-btn-secondary:hover {
-  color: var(--color-hero-btn-secondary-hover);
-  border-color: var(--color-hero-btn-secondary-hover-border);
-}
+/* Button styles live in styles/tokens.css (primary and secondary). */
 
 .hero-media {
   height: 100%;

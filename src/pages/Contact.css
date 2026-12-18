@@ -31,7 +31,7 @@ section.container.contact-section {
   padding: 0.7em;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  background: var(--color-cards);
+  background: var(--color-background-strong);
   color: var(--color-contact-input);
 }
 
@@ -52,14 +52,4 @@ section.container.contact-section {
 
 .contact-submit {
   justify-self: start;
-  padding: 0.85em 1.75em;
-  background: var(--color-contact-submit-bg);
-  color: var(--color-cards);
-  border: none;
-  border-radius: var(--radius);
-  font-size: var(--size-sm);
-}
-
-.contact-submit:disabled {
-  opacity: 0.7;
 }

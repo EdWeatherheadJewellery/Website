@@ -67,7 +67,7 @@
   max-width: 24rem;
   margin-left: auto;
   padding: var(--space-3);
-  background: var(--color-cards);
+  background: var(--color-background-strong);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
 }
@@ -103,7 +103,8 @@
 
 @media (max-width: 640px) {
   .cart-item {
-    grid-template-columns: 4.5rem 1fr;
+    /* grid-template-columns: 4.5rem 1fr; */
+    grid-template-columns: 6rem 1fr;
   }
   .cart-item-remove {
     grid-column: 2;

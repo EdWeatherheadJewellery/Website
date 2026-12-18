@@ -22,7 +22,7 @@
 }
 
 .order-success-payid-box {
-  background: var(--color-cards);
+  background: var(--color-background-strong);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: var(--space-3);
