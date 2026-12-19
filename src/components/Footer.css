@@ -3,6 +3,8 @@
   border-top: 1px solid var(--color-border);
   margin-top: var(--space-5);
   padding: var(--space-4) 0;
+  /* display: flex;
+  justify-content: space-between; */
 }
 
 .footer-inner .site-nav {
@@ -12,4 +14,25 @@
 .footer-inner p:last-child {
   font-size: var(--size-sm);
   margin: 0;
+}
+
+.footer-without-nav {
+  display: flex;
+  justify-content: space-between;
+}
+
+
+.greengeeks img {
+  height: var(--size-2xl);
+}
+
+@media (max-width: 720px) {
+  .footer-without-nav {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--size-xl);
+  }
+  .footer-text {
+    text-align: center;
+  }
 }

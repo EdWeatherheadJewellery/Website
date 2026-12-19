@@ -51,8 +51,8 @@
 .site-nav-icon-link .icon-instagram {
   display: block;
   margin-bottom: var(--space-1);
-  height: 1.875rem;
-  width: 1.875rem;
+  height: var(--size-lg);
+  width: var(--size-lg);
   background-color: var(--color-icon-instagram);
   -webkit-mask-image: url('/images/instagram-logo.svg');
   mask-image: url('/images/instagram-logo.svg');
